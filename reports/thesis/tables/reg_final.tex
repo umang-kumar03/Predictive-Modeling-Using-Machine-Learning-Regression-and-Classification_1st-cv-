@@ -1,0 +1,18 @@
+\begin{table}[H]\centering\scriptsize\setlength{\tabcolsep}{2.5pt}
+\caption{Superconductivity: tuned regressors, sorted by GroupKFold CV RMSE (the selection criterion). Test set =
+4,177 rows of formulas unseen in training. RMSE, MAE in K; MSE in K$^2$; times in seconds.}\label{tab:reg_final}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lcccccccccccc}\toprule
+Model & base RMSE & train RMSE & MAE & MSE & RMSE & RMSE 95\% CI & train $R^2$ & test $R^2$ & CV RMSE & CV $R^2$ & fit & pred\\\midrule
+XGBoost & 10.41 & 5.20 & 5.66 & 99.0 & 9.95 & [9.42, 10.54] & 0.977 & 0.914 & 9.79$\pm$0.52 & 0.919$\pm$0.007 & 13.1 & 0.04\\
+Random Forest & 10.06 & 5.50 & 5.49 & 96.8 & 9.84 & [9.32, 10.39] & 0.974 & 0.916 & 9.90$\pm$0.50 & 0.917$\pm$0.007 & 21.2 & 0.12\\
+Bagging & 10.76 & 5.05 & 5.49 & 97.3 & 9.87 & [9.35, 10.42] & 0.978 & 0.915 & 9.93$\pm$0.50 & 0.916$\pm$0.007 & 12.3 & 0.33\\
+Gradient Boosting & 10.87 & 5.93 & 5.59 & 98.9 & 9.95 & [9.41, 10.53] & 0.970 & 0.914 & 10.01$\pm$0.48 & 0.915$\pm$0.007 & 4.4 & 0.09\\
+KNN & 11.52 & 4.32 & 5.57 & 109.6 & 10.47 & [9.87, 11.07] & 0.984 & 0.904 & 10.63$\pm$0.42 & 0.904$\pm$0.004 & 0.0 & 1.30\\
+Decision Tree & 13.58 & 6.55 & 7.12 & 162.2 & 12.74 & [12.11, 13.43] & 0.964 & 0.859 & 12.75$\pm$0.56 & 0.862$\pm$0.010 & 0.6 & 0.00\\
+ANN & -- & 13.25 & 8.86 & 182.1 & 13.49 & [12.96, 14.07] & 0.851 & 0.841 & 13.10$\pm$1.07 & 0.853$\pm$0.028 & 2.1 & 0.12\\
+SVR & 15.95 & 13.22 & 7.91 & 181.9 & 13.49 & [12.94, 14.10] & 0.852 & 0.841 & 13.88$\pm$0.38 & 0.836$\pm$0.013 & 18.1 & 3.72\\
+Ridge & 17.60 & 17.60 & 13.31 & 309.3 & 17.59 & [17.12, 18.06] & 0.738 & 0.730 & 17.79$\pm$0.17 & 0.731$\pm$0.017 & 0.0 & 0.00\\
+Linear Regression & 18.31 & 17.60 & 13.31 & 309.2 & 17.58 & [17.12, 18.06] & 0.738 & 0.730 & 17.79$\pm$0.18 & 0.731$\pm$0.017 & 0.1 & 0.00\\
+Lasso & 20.12 & 17.61 & 13.33 & 309.9 & 17.60 & [17.13, 18.08] & 0.738 & 0.730 & 17.79$\pm$0.18 & 0.731$\pm$0.017 & 21.1 & 0.00\\
+Elastic Net & 20.87 & 17.71 & 13.35 & 310.1 & 17.61 & [17.14, 18.07] & 0.735 & 0.730 & 17.87$\pm$0.18 & 0.729$\pm$0.016 & 7.1 & 0.00\\
+\bottomrule\end{tabular}\end{adjustbox}\end{table}

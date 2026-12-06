@@ -1,0 +1,54 @@
+[mnist] baseline_raw  Logistic Regression: already done
+[mnist] baseline_raw  KNN: already done
+[mnist] baseline_raw  Decision Tree: already done
+[mnist] baseline_raw  Random Forest: already done
+[mnist] baseline_raw  SVM: already done
+[mnist] baseline_raw  XGBoost: already done
+[mnist] baseline_raw  Bagging: already done
+[mnist] baseline_raw  AdaBoost: already done
+[mnist] baseline_raw  Gradient Boosting    test_acc=0.9779 train_acc=0.9978 fit=143s
+[mnist] baseline_pca  Logistic Regression: already done
+[mnist] baseline_pca  KNN: already done
+[mnist] baseline_pca  Decision Tree: already done
+[mnist] baseline_pca  Random Forest: already done
+[mnist] baseline_pca  SVM: already done
+[mnist] baseline_pca  XGBoost: already done
+[mnist] baseline_pca  Bagging: already done
+[mnist] baseline_pca  AdaBoost: already done
+[mnist] baseline_pca  Gradient Boosting    test_acc=0.9661 train_acc=0.9964 fit=11s
+[mnist] tuned_pca     Logistic Regression: already done
+[mnist] tuned_pca     KNN: already done
+[mnist] tuned_pca     Decision Tree: already done
+[mnist] tuned_pca     Random Forest: already done
+[mnist] tuned_pca     SVM: already done
+[mnist] tuned_pca     XGBoost: already done
+[mnist] tuned_pca     Bagging: already done
+[mnist] tuned_pca     AdaBoost: already done
+[mnist] tuned_pca     Gradient Boosting    test_acc=0.9460 train_acc=0.9762 fit=8s
+[fashion_mnist] baseline_raw  Logistic Regression: already done
+[fashion_mnist] baseline_raw  KNN: already done
+[fashion_mnist] baseline_raw  Decision Tree: already done
+[fashion_mnist] baseline_raw  Random Forest: already done
+[fashion_mnist] baseline_raw  SVM: already done
+[fashion_mnist] baseline_raw  XGBoost              test_acc=0.8985 train_acc=0.9995 fit=155s
+[fashion_mnist] baseline_raw  Bagging              test_acc=0.8538 train_acc=0.9940 fit=88s
+[fashion_mnist] baseline_raw  AdaBoost             test_acc=0.5089 train_acc=0.5085 fit=70s
+[fashion_mnist] baseline_raw  Gradient Boosting    test_acc=0.8943 train_acc=0.9852 fit=116s
+[fashion_mnist] baseline_pca  Logistic Regression  test_acc=0.8284 train_acc=0.8411 fit=5s
+[fashion_mnist] baseline_pca  KNN                  test_acc=0.8565 train_acc=0.8999 fit=1s
+[fashion_mnist] baseline_pca  Decision Tree        test_acc=0.7734 train_acc=1.0000 fit=5s
+[fashion_mnist] baseline_pca  Random Forest        test_acc=0.8621 train_acc=1.0000 fit=18s
+[fashion_mnist] baseline_pca  SVM                  test_acc=0.8750 train_acc=0.8957 fit=25s
+[fashion_mnist] baseline_pca  XGBoost              test_acc=0.8720 train_acc=0.9935 fit=9s
+[fashion_mnist] baseline_pca  Bagging              test_acc=0.8281 train_acc=0.9940 fit=15s
+[fashion_mnist] baseline_pca  AdaBoost             test_acc=0.5682 train_acc=0.5663 fit=16s
+[fashion_mnist] baseline_pca  Gradient Boosting    test_acc=0.8666 train_acc=0.9674 fit=9s
+[fashion_mnist] tuned_pca     Logistic Regression  test_acc=0.8379 train_acc=0.8518 fit=5s
+[fashion_mnist] tuned_pca     KNN                  test_acc=0.8545 train_acc=1.0000 fit=1s
+[fashion_mnist] tuned_pca     Decision Tree        test_acc=0.7803 train_acc=0.8157 fit=5s
+[fashion_mnist] tuned_pca     Random Forest        test_acc=0.8664 train_acc=1.0000 fit=78s
+[fashion_mnist] tuned_pca     SVM                  test_acc=0.8898 train_acc=0.9225 fit=30s
+[fashion_mnist] tuned_pca     XGBoost              test_acc=0.8753 train_acc=0.9856 fit=20s
+[fashion_mnist] tuned_pca     Bagging              test_acc=0.8503 train_acc=0.9997 fit=20s
+[fashion_mnist] tuned_pca     AdaBoost             test_acc=0.8174 train_acc=0.8344 fit=275s
+[fashion_mnist] tuned_pca     Gradient Boosting    test_acc=0.8600 train_acc=0.9234 fit=11s

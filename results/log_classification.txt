@@ -1,0 +1,43 @@
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=-1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+[mnist] baseline_raw  Logistic Regression  test_acc=0.9262 train_acc=0.9407 fit=21s
+[mnist] baseline_raw  KNN                  test_acc=0.9688 train_acc=0.9838 fit=0s
+[mnist] baseline_raw  Decision Tree        test_acc=0.8754 train_acc=1.0000 fit=12s
+[mnist] baseline_raw  Random Forest        test_acc=0.9704 train_acc=1.0000 fit=12s
+[mnist] baseline_raw  SVM                  test_acc=0.9792 train_acc=0.9916 fit=180s
+[mnist] baseline_raw  XGBoost              test_acc=0.9784 train_acc=1.0000 fit=444s
+[mnist] baseline_raw  Bagging              test_acc=0.9382 train_acc=0.9985 fit=67s
+[mnist] baseline_raw  AdaBoost             test_acc=0.5756 train_acc=0.5722 fit=41s
+[mnist] baseline_raw  Gradient Boosting    test_acc=0.9779 train_acc=0.9978 fit=145s
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=-1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+[mnist] baseline_pca  Logistic Regression  test_acc=0.9117 train_acc=0.9085 fit=1s
+[mnist] baseline_pca  KNN                  test_acc=0.9748 train_acc=0.9881 fit=1s
+[mnist] baseline_pca  Decision Tree        test_acc=0.8466 train_acc=1.0000 fit=6s
+[mnist] baseline_pca  Random Forest        test_acc=0.9548 train_acc=1.0000 fit=18s
+[mnist] baseline_pca  SVM                  test_acc=0.9832 train_acc=0.9935 fit=19s
+[mnist] baseline_pca  XGBoost              test_acc=0.9664 train_acc=1.0000 fit=9s
+[mnist] baseline_pca  Bagging              test_acc=0.9142 train_acc=0.9976 fit=18s
+[mnist] baseline_pca  AdaBoost             test_acc=0.6083 train_acc=0.6051 fit=17s
+[mnist] baseline_pca  Gradient Boosting    test_acc=0.9661 train_acc=0.9964 fit=11s
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=-1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+[mnist] tuned_pca     Logistic Regression  test_acc=0.9182 train_acc=0.9204 fit=1s
+[mnist] tuned_pca     KNN                  test_acc=0.9750 train_acc=1.0000 fit=1s
+[mnist] tuned_pca     Decision Tree        test_acc=0.8492 train_acc=0.9333 fit=5s
+[mnist] tuned_pca     Random Forest        test_acc=0.9548 train_acc=1.0000 fit=17s
+[mnist] tuned_pca     SVM                  test_acc=0.9866 train_acc=1.0000 fit=31s
+[mnist] tuned_pca     XGBoost              test_acc=0.9709 train_acc=1.0000 fit=20s
+[mnist] tuned_pca     Bagging              test_acc=0.9444 train_acc=1.0000 fit=22s
+[mnist] tuned_pca     AdaBoost             test_acc=0.9202 train_acc=0.9320 fit=198s
+[mnist] tuned_pca     Gradient Boosting    test_acc=0.9460 train_acc=0.9762 fit=7s
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=-1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+[fashion_mnist] baseline_raw  Logistic Regression  test_acc=0.8440 train_acc=0.8780 fit=46s
+[fashion_mnist] baseline_raw  KNN                  test_acc=0.8554 train_acc=0.8976 fit=0s
+[fashion_mnist] baseline_raw  Decision Tree        test_acc=0.7888 train_acc=1.0000 fit=25s
+[fashion_mnist] baseline_raw  Random Forest        test_acc=0.8764 train_acc=1.0000 fit=26s
+/usr/local/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 8 leaked semlock objects to clean up at shutdown: {'/loky-650-qtn72xjm': 1, '/loky-650-i1jmaoat': 1, '/loky-650-iyjs4alq': 1, '/loky-650-50fwtks3': 1, '/loky-650-8pup4hu7': 1, '/loky-650-ulxe86g6': 1, '/loky-650-w938epuv': 1, '/loky-650-6ih_l3gr': 1}
+  warnings.warn(
+/usr/local/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 30 leaked folder objects to clean up at shutdown: {'/dev/shm/joblib_memmapping_folder_650_07ae8439ea7a4803b9554a55015b402f_31d709dcf870481cb53663ebfcd4daef': 1, '/dev/shm/joblib_memmapping_folder_650_4d4c1c1ef3be4ba4a614e92426f8cdb8_d628d88660664368b868b9ac876c3c44': 1, '/dev/shm/joblib_memmapping_folder_650_9b6ff429d5ea4971bda306a6ec96e957_88ee6200c5c349e7921c8c0a3eba3b07': 1, '/dev/shm/joblib_memmapping_folder_650_1944c47fb3c54b7da7384aa9d492dde9_dd6c013c21524d50b2c46e2ad0750fff': 1, '/dev/shm/joblib_memmapping_folder_650_76dfeb3b7239478b8f4cc48d33256401_32ef1bb24901435199fcf26d5547c1f8': 1, '/dev/shm/joblib_memmapping_folder_650_6f7eab614a7143e9b2baa2b3c0400332_5a88a558cd0947c69ed9fcddcff561ca': 1, '/dev/shm/joblib_memmapping_folder_650_0da5ec92e8104b04abf79a6215364f8c_a0d3c01965004b418bf59189bc796619': 1, '/dev/shm/joblib_memmapping_folder_650_dc88fb0a1b804f81a2def9f2372b7209_855b5147ab3b4077ae6ff0b05967a93a': 1, '/dev/shm/joblib_memmapping_folder_650_2b45c13e10aa4094896cf0747dbd4982_2ad217d454574d0db8627650c964157c': 1, '/dev/shm/joblib_memmapping_folder_650_c7e448dea7ac4dc2bbc541c0c0d6f64f_6ea2e8064bed4dac830ad92969a69b42': 1, '/dev/shm/joblib_memmapping_folder_650_fbd1bfc756a344fb9f86278f4b8242a0_e67ca73de7094648bef89a373204e006': 1, '/dev/shm/joblib_memmapping_folder_650_c82e8de88e284debb002e39594cdc29c_184a0e398ba54c73bd3e1a6bf00f2739': 1, '/dev/shm/joblib_memmapping_folder_650_19657b48802544bd90aed17c51a5e4a1_db936ad56d0046e0abccfac3e3e220b6': 1, '/dev/shm/joblib_memmapping_folder_650_b634f817450b4381a62629c31021cba2_44c2404cc0684e4ab5cf66dd41eda6cc': 1, '/dev/shm/joblib_memmapping_folder_650_0f72d0a347804ca9a1c76ff38513d8bd_a1af25d48a214964af6dd69a0a8ea7bc': 1, '/dev/shm/joblib_memmapping_folder_650_09f3d6a956434feabb4d39b570e54290_71951569a1ab45c2ac8aa3e465c72a3a': 1, '/dev/shm/joblib_memmapping_folder_650_50100bff84224ab5a2ebfa90d91c6648_2db4ea5437c54a54ac8a384918b481b0': 1, '/dev/shm/joblib_memmapping_folder_650_f4cc3fa4a41f407a8b64dee46fd061e9_d7f5ab89a55347448a0ea62ef24c3127': 1, '/dev/shm/joblib_memmapping_folder_650_7cc8027b61234cc1a9f5ccacee6372e3_f09d19bba86248069cbf482b9e82ee6a': 1, '/dev/shm/joblib_memmapping_folder_650_b9f52b046e964ca096327d4790f7950d_cf529524ef3648079bd53c14f64a80c9': 1, '/dev/shm/joblib_memmapping_folder_650_15c5d589ef41488c9a322e6b17b048bc_0388984f7ff0477e97a8f43c77f64e79': 1, '/dev/shm/joblib_memmapping_folder_650_05cca04566ee476facef64acc609fd77_7e60b7b52f204be59cc3bb44b2db8a63': 1, '/dev/shm/joblib_memmapping_folder_650_b51d001cea6f4665b49a1808eab61796_c737f351f99f4b4da5440bf5b0fc8493': 1, '/dev/shm/joblib_memmapping_folder_650_d6a17d4926714c67bdec9949180a50f5_31a38ceb80f24ddaa4aaac2b72fb5d20': 1, '/dev/shm/joblib_memmapping_folder_650_ce26138b5d5f48d8bcf6f0dda2c18958_8122f90e1cae4b60beb87af408ee33f1': 1, '/dev/shm/joblib_memmapping_folder_650_d9764f95259540f787c8d79527201e61_bd933b73d85f4e5181c2941dbd43b543': 1, '/dev/shm/joblib_memmapping_folder_650_f7e691cbe9ab4f88af161841e01d1908_1f8b37956cb54728a565fbad4d3d8b4b': 1, '/dev/shm/joblib_memmapping_folder_650_e98ed97a9e934e13a1f715b8761be5fb_0c58b818f1a349fa9b9e693b8ce05b8a': 1, '/dev/shm/joblib_memmapping_folder_650_24089bdd895a4636bccc828f327cb6c5_b3a1fe436edc4f8ea03721391c797989': 1, '/dev/shm/joblib_memmapping_folder_650_211f65adcc664ed586fe041ac418e18d_26c9e80bf199410fb5a922f48df77019': 1}
+  warnings.warn(

@@ -1,0 +1,198 @@
+{
+  "mnist": {
+    "train_shape": [
+      60000,
+      28,
+      28
+    ],
+    "test_shape": [
+      10000,
+      28,
+      28
+    ],
+    "train_class_counts": [
+      5923,
+      6742,
+      5958,
+      6131,
+      5842,
+      5421,
+      5918,
+      6265,
+      5851,
+      5949
+    ],
+    "test_class_counts": [
+      980,
+      1135,
+      1032,
+      1010,
+      982,
+      892,
+      958,
+      1028,
+      974,
+      1009
+    ],
+    "fraction_zero_pixels": 0.8087977040816327,
+    "mean_intensity": 33.318421449829934,
+    "std_intensity": 78.56748998339798,
+    "near_constant_pixels(std<1)": 123,
+    "median_ink_fraction_by_class": {
+      "0": 0.2449,
+      "1": 0.1059,
+      "2": 0.2143,
+      "3": 0.2079,
+      "4": 0.1779,
+      "5": 0.1926,
+      "6": 0.1977,
+      "7": 0.1645,
+      "8": 0.2181,
+      "9": 0.1786
+    },
+    "most_similar_class_pair": [
+      "4",
+      "9",
+      0.8978909301898076
+    ],
+    "components_for_variance": {
+      "0.8": 44,
+      "0.9": 87,
+      "0.95": 154,
+      "0.99": 331
+    },
+    "var_explained_by_50": 0.8246424198150635,
+    "pc1_pc2": 0.16800495982170105
+  },
+  "fashion_mnist": {
+    "train_shape": [
+      60000,
+      28,
+      28
+    ],
+    "test_shape": [
+      10000,
+      28,
+      28
+    ],
+    "train_class_counts": [
+      6000,
+      6000,
+      6000,
+      6000,
+      6000,
+      6000,
+      6000,
+      6000,
+      6000,
+      6000
+    ],
+    "test_class_counts": [
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000
+    ],
+    "fraction_zero_pixels": 0.5020514030612245,
+    "mean_intensity": 72.94035223214286,
+    "std_intensity": 90.02118235130526,
+    "near_constant_pixels(std<1)": 5,
+    "median_ink_fraction_by_class": {
+      "Ankle boot": 0.477,
+      "Bag": 0.5867,
+      "Coat": 0.6071,
+      "Dress": 0.4273,
+      "Pullover": 0.646,
+      "Sandal": 0.3151,
+      "Shirt": 0.6352,
+      "Sneaker": 0.3291,
+      "T-shirt/top": 0.5995,
+      "Trouser": 0.3329
+    },
+    "most_similar_class_pair": [
+      "Shirt",
+      "Coat",
+      0.9668900345193389
+    ],
+    "components_for_variance": {
+      "0.8": 24,
+      "0.9": 84,
+      "0.95": 188,
+      "0.99": 459
+    },
+    "var_explained_by_50": 0.8626697659492493,
+    "pc1_pc2": 0.46790778636932373
+  },
+  "superconductivity": {
+    "rows_after_dedup": 21197,
+    "duplicates_removed": 66,
+    "train_rows": 17020,
+    "test_rows": 4177,
+    "n_features": 81,
+    "target": {
+      "mean": 34.645114863396,
+      "median": 20.0,
+      "std": 34.373090684789595,
+      "skewness": 0.8499835571713924,
+      "min": 0.00021,
+      "max": 185.0,
+      "n_above_77K": 3142,
+      "iqr_outliers": 1
+    },
+    "missing_values": 0,
+    "top_positive_corr": {
+      "wtd_entropy_atomic_mass": 0.626,
+      "range_atomic_radius": 0.652,
+      "std_ThermalConductivity": 0.653,
+      "range_ThermalConductivity": 0.687,
+      "wtd_std_ThermalConductivity": 0.721
+    },
+    "top_negative_corr": {
+      "wtd_mean_Valence": -0.633,
+      "wtd_gmean_Valence": -0.616,
+      "mean_Valence": -0.601,
+      "gmean_Valence": -0.573,
+      "gmean_Density": -0.539
+    },
+    "feature_pairs_abs_corr_gt_0.95": 29,
+    "vif_top10": {
+      "wtd_mean_fie": 8548.1,
+      "wtd_gmean_fie": 5806.7,
+      "wtd_mean_Valence": 5134.1,
+      "wtd_gmean_atomic_radius": 4892.4,
+      "wtd_gmean_Valence": 4417.8,
+      "entropy_fie": 4205.7,
+      "wtd_mean_atomic_radius": 3278.4,
+      "entropy_atomic_radius": 3126.9,
+      "mean_Valence": 2838.3,
+      "gmean_Valence": 2549.4
+    },
+    "n_vif_gt_10": 81,
+    "iqr_outlier_rows_top5_features": {
+      "std_Density": 2927,
+      "wtd_entropy_ElectronAffinity": 2782,
+      "gmean_atomic_mass": 2646,
+      "range_Density": 2566,
+      "wtd_std_FusionHeat": 2096
+    },
+    "groups": {
+      "n_rows": 21197,
+      "n_unique_formulas": 15494,
+      "formulas_repeated": 2256,
+      "rows_in_repeated_formulas": 7959,
+      "max_repeats": 110,
+      "most_repeated": "Y1Ba2Cu3O7"
+    },
+    "pca": {
+      "components_for_95pct": 17,
+      "pc1": 0.39075653668306964,
+      "pc1_pc2": 0.49280485820093795
+    }
+  }
+}

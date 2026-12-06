@@ -1,0 +1,24 @@
+\begin{table}[H]\centering\small
+\caption{Five most frequent confusions (true $\to$ predicted) on the test sets for the CV-selected classical model and the CNN.}\label{tab:confused}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{llllr}\toprule Data & Model & True & Predicted & Count\\\midrule
+MNIST & SVM & 7 & 2 & 9\\
+MNIST & SVM & 9 & 4 & 8\\
+MNIST & SVM & 2 & 7 & 7\\
+MNIST & SVM & 4 & 9 & 7\\
+MNIST & SVM & 7 & 9 & 7\\
+MNIST & CNN & 7 & 2 & 6\\
+MNIST & CNN & 9 & 5 & 6\\
+MNIST & CNN & 6 & 0 & 5\\
+MNIST & CNN & 6 & 5 & 5\\
+MNIST & CNN & 9 & 8 & 5\\
+Fashion-MNIST & SVM & Shirt & T-shirt/top & 123\\
+Fashion-MNIST & SVM & T-shirt/top & Shirt & 93\\
+Fashion-MNIST & SVM & Pullover & Coat & 89\\
+Fashion-MNIST & SVM & Coat & Pullover & 84\\
+Fashion-MNIST & SVM & Shirt & Pullover & 83\\
+Fashion-MNIST & CNN & Shirt & T-shirt/top & 113\\
+Fashion-MNIST & CNN & T-shirt/top & Shirt & 65\\
+Fashion-MNIST & CNN & Shirt & Pullover & 57\\
+Fashion-MNIST & CNN & Shirt & Coat & 54\\
+Fashion-MNIST & CNN & Coat & Pullover & 50\\
+\bottomrule\end{tabular}\end{adjustbox}\end{table}

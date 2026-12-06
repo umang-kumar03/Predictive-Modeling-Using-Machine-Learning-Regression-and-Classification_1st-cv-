@@ -1,0 +1,36 @@
+[mnist] baseline_raw  Logistic Regression: already done
+[mnist] baseline_raw  KNN: already done
+[mnist] baseline_raw  Decision Tree: already done
+[mnist] baseline_raw  Random Forest: already done
+[mnist] baseline_raw  SVM: already done
+[mnist] baseline_raw  XGBoost: already done
+[mnist] baseline_raw  Bagging: already done
+[mnist] baseline_raw  AdaBoost: already done
+[mnist] baseline_raw  Gradient Boosting    test_acc=0.9790 train_acc=1.0000 fit=153s
+[mnist] baseline_pca  Logistic Regression: already done
+[mnist] baseline_pca  KNN: already done
+[mnist] baseline_pca  Decision Tree: already done
+[mnist] baseline_pca  Random Forest: already done
+[mnist] baseline_pca  SVM: already done
+[mnist] baseline_pca  XGBoost: already done
+[mnist] baseline_pca  Bagging: already done
+[mnist] baseline_pca  AdaBoost: already done
+[mnist] baseline_pca  Gradient Boosting    test_acc=0.9666 train_acc=1.0000 fit=11s
+[mnist] tuned_pca     Logistic Regression: already done
+[mnist] tuned_pca     KNN: already done
+[mnist] tuned_pca     Decision Tree: already done
+[mnist] tuned_pca     Random Forest: already done
+[mnist] tuned_pca     SVM: already done
+[mnist] tuned_pca     XGBoost: already done
+[mnist] tuned_pca     Bagging: already done
+[mnist] tuned_pca     AdaBoost: already done
+[mnist] tuned_pca     Gradient Boosting    test_acc=0.8423 train_acc=0.8829 fit=22s
+[fashion_mnist] baseline_raw  Logistic Regression: already done
+[fashion_mnist] baseline_raw  KNN: already done
+[fashion_mnist] baseline_raw  Decision Tree: already done
+[fashion_mnist] baseline_raw  Random Forest: already done
+[fashion_mnist] baseline_raw  SVM                  test_acc=0.8829 train_acc=0.9117 fit=173s
+/usr/local/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 6 leaked semlock objects to clean up at shutdown: {'/loky-1512-_rdbbem_': 1, '/loky-1512-k1ph91os': 1, '/loky-1512-vngafm62': 1, '/loky-1512-vkoxkv4w': 1, '/loky-1512-yjc6xtmh': 1, '/loky-1512-7gwzehyl': 1}
+  warnings.warn(
+/usr/local/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 2 leaked folder objects to clean up at shutdown: {'/dev/shm/joblib_memmapping_folder_1512_5c4c145d08a148618a59b6f969311ffa_bd029618634043dca9f0e9daad630318': 1, '/dev/shm/joblib_memmapping_folder_1512_ea68ceda96534201b48ac57b6dda2ae5_16dbe542b18248c78b22471e23011a97': 1}
+  warnings.warn(

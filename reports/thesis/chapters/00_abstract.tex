@@ -1,0 +1,24 @@
+\begin{abstract}
+\noindent This thesis develops a reproducible, leakage-free supervised machine-learning pipeline and uses it to compare
+classical and deep-learning models on three public datasets: MNIST and Fashion-MNIST (70,000 grey-scale images each,
+ten classes) and the UCI Superconductivity data (21,263 superconductors, 81 composition features, target: critical
+temperature $T_c$). Eleven classifiers (logistic regression, $k$-nearest neighbours, decision tree, random forest,
+support vector machine, XGBoost, bagging, AdaBoost, gradient boosting, a multilayer perceptron and a convolutional
+neural network) and twelve regressors (OLS, ridge, lasso, elastic net, KNN, decision tree, random forest, SVR, XGBoost,
+bagging, gradient boosting and a neural network) are derived mathematically, implemented in scikit-learn, XGBoost and
+Keras, tuned by randomized search with stratified or grouped five-fold cross-validation, and evaluated on held-out
+test sets with bootstrap confidence intervals, McNemar tests and corrected resampled $t$-tests.
+The CNN is the most accurate classifier (test accuracy 99.17\% on MNIST and 92.44\% on Fashion-MNIST); its advantage over
+the best classical model, an RBF support vector machine on PCA features (98.66\% and 88.98\%), is significant on both
+datasets and much larger on Fashion-MNIST, while a fully connected network does not beat the SVM. PCA improves
+distance-based classifiers on MNIST but degrades every tree-based model. Because the same chemical formula appears up to
+110 times in the superconductivity data, the regression test set and all folds are grouped by formula; random
+cross-validation is shown to be optimistic. Tree ensembles dominate the regression task: XGBoost, selected by grouped
+cross-validation, reaches a test RMSE of 9.95\,K ($R^2=0.914$) on formulas never seen in training, against 17.6\,K for
+linear models. SHAP and permutation importance identify the range of the elements' thermal conductivity as the dominant
+predictor, and residual analysis shows that errors concentrate at high $T_c$. All results are produced by the accompanying
+code, executed notebooks and an interactive Streamlit application.
+
+\medskip\noindent\textbf{Keywords:} supervised learning, classification, regression, cross-validation, PCA, ensemble
+methods, support vector machines, convolutional neural networks, SHAP, data leakage.
+\end{abstract}

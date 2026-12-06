@@ -1,0 +1,42 @@
+dataset,test,comparison,statistic,p_value,mean_difference,b_A_right_B_wrong,c_A_wrong_B_right
+mnist,corrected paired t-test (CV folds),AdaBoost: tuned_pca vs baseline_pca,15.455897594331239,0.00010227051926504875,0.3102999999999999,,
+mnist,corrected paired t-test (CV folds),Bagging: tuned_pca vs baseline_pca,6.485135238665187,0.0029146596451837454,0.052099999999999924,,
+mnist,corrected paired t-test (CV folds),Decision Tree: tuned_pca vs baseline_pca,-0.026819978737296933,0.9798880297393247,-0.00019999999999997797,,
+mnist,corrected paired t-test (CV folds),Gradient Boosting: tuned_pca vs baseline_pca,0.17451199760098357,0.8699398332845787,0.000400000000000178,,
+mnist,corrected paired t-test (CV folds),KNN: tuned_pca vs baseline_pca,0.5760184328847849,0.5954602511175454,0.0009000000000000119,,
+mnist,corrected paired t-test (CV folds),Logistic Regression: tuned_pca vs baseline_pca,2.9180628065995466,0.04332727902115064,0.006900000000000128,,
+mnist,corrected paired t-test (CV folds),Random Forest: tuned_pca vs baseline_pca,0.0,1.0,0.0,,
+mnist,corrected paired t-test (CV folds),SVM: tuned_pca vs baseline_pca,2.7540668795007104,0.051160243612617194,0.0040999999999999925,,
+mnist,corrected paired t-test (CV folds),XGBoost: tuned_pca vs baseline_pca,3.598083691151636,0.022797004001432503,0.008299999999999974,,
+mnist,McNemar (test set),CNN [deep] vs SVM [tuned_pca],21.367521367521366,3.7913982245590622e-06,0.0051,84.0,33.0
+mnist,McNemar (test set),CNN [deep] vs ANN [deep],78.71505376344086,7.174675470241473e-19,0.0122,154.0,32.0
+mnist,McNemar (test set),ANN [deep] vs SVM [tuned_pca],34.26573426573427,4.807726436068897e-09,-0.0071,36.0,107.0
+mnist,McNemar (test set),SVM [baseline_raw] vs SVM [baseline_pca],22.36764705882353,2.251347787483001e-06,-0.004,14.0,54.0
+mnist,McNemar (test set),Random Forest [tuned_pca] vs Decision Tree [tuned_pca],866.8419003115265,1.5854171392645388e-190,0.1056,1170.0,114.0
+mnist,McNemar (test set),Logistic Regression [tuned_pca] vs SVM [tuned_pca],657.0267605633803,6.621276760526412e-145,-0.0684,13.0,697.0
+fashion_mnist,corrected paired t-test (CV folds),AdaBoost: tuned_pca vs baseline_pca,15.017850573260251,0.00011454880672792071,0.2268000000000001,,
+fashion_mnist,corrected paired t-test (CV folds),Bagging: tuned_pca vs baseline_pca,4.8655417061770825,0.008246198152214243,0.026899999999999813,,
+fashion_mnist,corrected paired t-test (CV folds),Decision Tree: tuned_pca vs baseline_pca,2.652140981184926,0.05685456801146456,0.018600000000000172,,
+fashion_mnist,corrected paired t-test (CV folds),Gradient Boosting: tuned_pca vs baseline_pca,1.0431418472443712,0.3557762250070291,0.0028999999999997916,,
+fashion_mnist,corrected paired t-test (CV folds),KNN: tuned_pca vs baseline_pca,-0.10173145278828856,0.9238654722525339,-0.00029999999999996696,,
+fashion_mnist,corrected paired t-test (CV folds),Logistic Regression: tuned_pca vs baseline_pca,1.5375520133814864,0.19897652236383728,0.0025000000000000577,,
+fashion_mnist,corrected paired t-test (CV folds),Random Forest: tuned_pca vs baseline_pca,1.1586482440433137,0.3110607673343717,0.0020999999999998797,,
+fashion_mnist,corrected paired t-test (CV folds),SVM: tuned_pca vs baseline_pca,6.068693513557191,0.003723729492738185,0.013700000000000045,,
+fashion_mnist,corrected paired t-test (CV folds),XGBoost: tuned_pca vs baseline_pca,3.407771005482422,0.027082868640907275,0.009000000000000119,,
+fashion_mnist,McNemar (test set),CNN [deep] vs SVM [tuned_pca],157.4404761904762,4.1011047837274205e-36,0.0346,551.0,205.0
+fashion_mnist,McNemar (test set),CNN [deep] vs ANN [deep],187.01222826086956,1.4273275378672e-42,0.0372,554.0,182.0
+fashion_mnist,McNemar (test set),ANN [deep] vs SVM [tuned_pca],1.1160714285714286,0.29076595231510055,-0.0026,267.0,293.0
+fashion_mnist,McNemar (test set),SVM [baseline_raw] vs SVM [baseline_pca],18.72,1.5138631293794373e-05,0.0079,202.0,123.0
+fashion_mnist,McNemar (test set),Random Forest [tuned_pca] vs Decision Tree [tuned_pca],530.179211469534,2.582024828520839e-117,0.0861,1128.0,267.0
+fashion_mnist,McNemar (test set),Logistic Regression [tuned_pca] vs SVM [tuned_pca],310.2011560693642,1.9742595225527118e-69,-0.0519,173.0,692.0
+superconductivity,corrected paired t-test (GroupKFold RMSE),Linear Regression vs XGBoost (best),21.61257492249189,2.711140903647535e-05,8.002240357861378,,
+superconductivity,corrected paired t-test (GroupKFold RMSE),Ridge vs XGBoost (best),21.595927626368873,2.719450769895897e-05,8.00208858296903,,
+superconductivity,corrected paired t-test (GroupKFold RMSE),Lasso vs XGBoost (best),21.461520944775792,2.7877210079101058e-05,8.00580960533198,,
+superconductivity,corrected paired t-test (GroupKFold RMSE),Elastic Net vs XGBoost (best),22.713693875755354,2.2254043017177972e-05,8.087270734372417,,
+superconductivity,corrected paired t-test (GroupKFold RMSE),KNN vs XGBoost (best),4.040671237178244,0.015595353590108633,0.8438098972998915,,
+superconductivity,corrected paired t-test (GroupKFold RMSE),Decision Tree vs XGBoost (best),16.600158893360568,7.713791722908118e-05,2.9657159935675246,,
+superconductivity,corrected paired t-test (GroupKFold RMSE),Random Forest vs XGBoost (best),1.7364520946385027,0.15748984768414676,0.11956020662412215,,
+superconductivity,corrected paired t-test (GroupKFold RMSE),SVR vs XGBoost (best),7.990048463132137,0.0013301789586377959,4.097785938356921,,
+superconductivity,corrected paired t-test (GroupKFold RMSE),Bagging vs XGBoost (best),1.9913105487128315,0.11727487236533202,0.14180570761059208,,
+superconductivity,corrected paired t-test (GroupKFold RMSE),Gradient Boosting vs XGBoost (best),4.20595160877138,0.013630429645363965,0.22318657127945407,,
+superconductivity,corrected paired t-test (GroupKFold RMSE),ANN vs XGBoost (best),4.049804373801094,0.015478220955027077,3.3121332583690055,,

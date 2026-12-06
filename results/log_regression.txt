@@ -1,0 +1,61 @@
+train rows=17020, test rows=4177, duplicates removed=66
+baseline  Linear Regression  test RMSE=18.31 R2=0.7078 CV RMSE=18.66±0.20
+baseline  Ridge              test RMSE=17.60 R2=0.7300 CV RMSE=17.80±0.17
+baseline  Lasso              test RMSE=20.12 R2=0.6471 CV RMSE=20.37±0.53
+baseline  Elastic Net        test RMSE=20.87 R2=0.6204 CV RMSE=21.06±0.48
+baseline  KNN                test RMSE=11.52 R2=0.8844 CV RMSE=11.63±0.26
+baseline  Decision Tree      test RMSE=13.58 R2=0.8391 CV RMSE=13.09±0.65
+baseline  Random Forest      test RMSE=10.06 R2=0.9118 CV RMSE=10.11±0.52
+baseline  SVR                test RMSE=15.95 R2=0.7781 CV RMSE=16.65±0.25
+baseline  XGBoost            test RMSE=10.41 R2=0.9055 CV RMSE=10.33±0.59
+baseline  Bagging            test RMSE=10.76 R2=0.8991 CV RMSE=10.75±0.55
+baseline  Gradient Boosting  test RMSE=10.87 R2=0.8970 CV RMSE=10.69±0.37
+/usr/local/lib/python3.13/site-packages/sklearn/model_selection/_search.py:327: UserWarning: The total space of parameters 4 is smaller than n_iter=10. Running 4 iterations. For exhaustive searches, use GridSearchCV.
+  warnings.warn(
+tuned     Linear Regression  test RMSE=17.58 R2=0.7305 CV RMSE=17.79±0.18
+tuned     Ridge              test RMSE=17.59 R2=0.7304 CV RMSE=17.79±0.17
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:842: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.003900e+04, tolerance: 1.606e+03
+  model = cd_fast.enet_coordinate_descent(
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:842: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.007687e+03, tolerance: 1.564e+03
+  model = cd_fast.enet_coordinate_descent(
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:842: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.731488e+03, tolerance: 1.613e+03
+  model = cd_fast.enet_coordinate_descent(
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:842: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.414078e+03, tolerance: 1.656e+03
+  model = cd_fast.enet_coordinate_descent(
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:842: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.567972e+03, tolerance: 1.603e+03
+  model = cd_fast.enet_coordinate_descent(
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:842: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.007687e+03, tolerance: 1.564e+03
+  model = cd_fast.enet_coordinate_descent(
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:842: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.003900e+04, tolerance: 1.606e+03
+  model = cd_fast.enet_coordinate_descent(
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:842: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.731488e+03, tolerance: 1.613e+03
+  model = cd_fast.enet_coordinate_descent(
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:842: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.414078e+03, tolerance: 1.656e+03
+  model = cd_fast.enet_coordinate_descent(
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:842: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.567972e+03, tolerance: 1.603e+03
+  model = cd_fast.enet_coordinate_descent(
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:842: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.536225e+04, tolerance: 2.011e+03
+  model = cd_fast.enet_coordinate_descent(
+tuned     Lasso              test RMSE=17.60 R2=0.7298 CV RMSE=17.79±0.18
+tuned     Elastic Net        test RMSE=17.61 R2=0.7297 CV RMSE=17.87±0.18
+tuned     KNN                test RMSE=10.47 R2=0.9044 CV RMSE=10.63±0.42
+tuned     Decision Tree      test RMSE=12.74 R2=0.8586 CV RMSE=12.75±0.56
+tuned     Random Forest      test RMSE=9.84 R2=0.9156 CV RMSE=9.90±0.50
+tuned     SVR                test RMSE=13.49 R2=0.8414 CV RMSE=13.88±0.38
+tuned     XGBoost            test RMSE=9.95 R2=0.9137 CV RMSE=9.79±0.52
+tuned     Bagging            test RMSE=9.87 R2=0.9151 CV RMSE=9.93±0.50
+tuned     Gradient Boosting  test RMSE=9.95 R2=0.9138 CV RMSE=10.01±0.48
+features_corr Linear Regression  k=59 test RMSE=18.31
+features_corr Ridge              k=59 test RMSE=18.31
+features_corr KNN                k=59 test RMSE=11.42
+features_corr Random Forest      k=59 test RMSE=10.20
+features_corr XGBoost            k=59 test RMSE=10.32
+features_pca  Linear Regression  k=17 test RMSE=21.80
+features_pca  Ridge              k=17 test RMSE=21.72
+features_pca  KNN                k=17 test RMSE=11.72
+features_pca  Random Forest      k=17 test RMSE=10.74
+features_pca  XGBoost            k=17 test RMSE=11.32
+leakage_random_kfold Random Forest: random-KFold CV RMSE=9.61
+leakage_random_kfold XGBoost: random-KFold CV RMSE=9.94
+leakage_random_kfold KNN: random-KFold CV RMSE=11.12
+ANN regressor: test RMSE=13.49 R2=0.8413

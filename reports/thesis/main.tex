@@ -1,0 +1,88 @@
+\documentclass[12pt,a4paper,oneside]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{graphicx}
+\usepackage{booktabs,longtable,array,multirow}
+\usepackage{float}
+\usepackage{adjustbox}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{subcaption}
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{setspace}
+\usepackage[htt]{hyphenat}
+\setlength{\emergencystretch}{3em}
+\onehalfspacing
+\graphicspath{{../../results/visualizations/}}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{1}
+
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator{\E}{\mathbb{E}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\x}{\bm{x}}
+\newcommand{\w}{\bm{w}}
+
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{1.5cm}
+{\LARGE\bfseries Predictive Modeling Using Machine Learning:\\[4pt] Regression and Classification\par}
+\vspace{1.2cm}
+{\large A thesis submitted in partial fulfilment of the requirements\\ for the degree of\par}
+\vspace{0.4cm}
+{\Large\bfseries Master of Science in Mathematics\par}
+\vspace{1.2cm}
+{\large by\par}\vspace{0.3cm}
+{\Large Mamta Kumari\par}\vspace{0.2cm}{\large and\par}\vspace{0.2cm}{\Large Umang Kumar\par}
+\vspace{1.2cm}
+{\large Under the supervision of\par}\vspace{0.3cm}
+{\Large Dr.\ Bhawani Sankar Panda\par}
+\vfill
+{\large Department of Mathematics\\ Indian Institute of Technology Delhi\\ 2026\par}
+\vspace{0.5cm}
+{\small\color{gray} DRAFT --- prepared for review by the candidates and the supervisor. Not yet reviewed or approved.\par}
+\end{titlepage}
+
+\pagenumbering{roman}
+\input{chapters/00_abstract}
+\tableofcontents
+\listoffigures
+\listoftables
+\clearpage
+\pagenumbering{arabic}
+
+\input{chapters/01_introduction}
+\input{chapters/02_problem_objectives}
+\input{chapters/03_literature}
+\input{chapters/04_mathematics}
+\input{chapters/05_datasets}
+\input{chapters/06_preprocessing_eda}
+\input{chapters/07_ml_method}
+\input{chapters/08_dl_method}
+\input{chapters/09_experimental_setup}
+\input{chapters/10_results}
+\input{chapters/11_comparative}
+\input{chapters/12_xai}
+\input{chapters/13_limitations_future_conclusion}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+\input{chapters/14_appendix}
+\end{document}

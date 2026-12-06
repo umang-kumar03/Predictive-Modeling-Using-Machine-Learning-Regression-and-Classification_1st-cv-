@@ -1,0 +1,7 @@
+\begin{table}[H]\centering\small
+\caption{EDA summary of the image training sets (computed by \texttt{scripts/run\_eda.py}).}\label{tab:eda_img}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lccccccc}\toprule
+Dataset & imgs/class & zero pixels & mean int. & const. pixels & var.\ by 50 PCs & PCs for 95\% & most similar classes (r)\\\midrule
+MNIST & 5,421--6,742 & 80.9\% & 33.3 & 123 & 82.5\% & 154 & 4/9 (0.90)\\
+Fashion-MNIST & 6,000 (all) & 50.2\% & 72.9 & 5 & 86.3\% & 188 & Shirt/Coat (0.97)\\
+\bottomrule\end{tabular}\end{adjustbox}\end{table}

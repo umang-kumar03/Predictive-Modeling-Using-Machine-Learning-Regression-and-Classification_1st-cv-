@@ -1,0 +1,113 @@
+\chapter{Results and Discussion}\label{ch:results}
+All tables in this chapter are generated from the experiment logs by \texttt{scripts/make\_thesis\_tables.py}.
+Test accuracies are on the official 10,000-image test sets; 95\% confidence intervals are percentile bootstrap
+intervals over the test images ($B=1000$). With 10,000 test images, the half-width of such an interval is about
+$1.96\sqrt{a(1-a)/10^4}$, i.e.\ roughly $\pm0.2$ points at 98\% accuracy and $\pm0.6$ points at 88\%.
+
+\section{MNIST}
+\input{tables/cls_stages_mnist}
+\input{tables/cls_final_mnist}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{cmp_mnist_accuracy_by_stage.png}
+\caption{MNIST: test accuracy by model and stage (error bars: 95\% bootstrap CI).}\label{fig:mnist_stages}
+\end{figure}
+\paragraph{Ranking.} The CNN is the most accurate model (0.9917), followed by the tuned RBF-SVM on 80 PCA components
+(0.9866), the ANN (0.9795) and KNN (0.9750). The pairwise differences between the CNN, the SVM and the ANN are all statistically significant
+(McNemar, Table~\ref{tab:stats}); for example, the CNN is right and the SVM wrong on 84 images, the reverse
+on 33 ($p\approx4\times10^{-6}$). The \emph{model selected by cross-validation} among the classical pipelines is
+the SVM (CV $0.9689\pm0.0018$), which is also its best test performer; selection never used the test set.
+\paragraph{Raw pixels vs PCA.} On default settings PCA(50) reduced the accuracy of every tree model
+(decision tree $0.8754\to0.8466$, random forest $0.9704\to0.9548$, XGBoost $0.9784\to0.9664$, gradient boosting
+$0.9779\to0.9661$) and of logistic regression ($0.9262\to0.9117$), but \emph{increased} the accuracy of KNN
+($0.9688\to0.9748$) and SVM ($0.9792\to0.9832$, McNemar $p\approx2\times10^{-6}$). It also cut the SVM's training time
+from 180\,s to 19\,s and its prediction time from 67\,s to 5.5\,s.
+\paragraph{Tuning.} The largest gain is for AdaBoost ($0.6083\to0.9202$): its default weak learner, a decision stump,
+cannot separate ten classes well, and the search selected depth-5 trees. Bagging gained 3.0 points and logistic
+regression, XGBoost and SVM between 0.3 and 0.7 points. For the random forest the selected configuration was
+practically the default, and for gradient boosting the tuned model was \emph{worse} on the test set (0.9460 vs 0.9661)
+although its CV score on the 10k subset was marginally higher; Chapter~\ref{ch:mlmethod} explains the numerical
+reason. Note that the very best test accuracies among classical models on MNIST are reached by XGBoost and gradient
+boosting \emph{on raw pixels} (0.9784, 0.9779), a setting that was not tuned.
+
+\section{Fashion-MNIST}
+\input{tables/cls_stages_fashion_mnist}
+\input{tables/cls_final_fashion_mnist}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{cmp_fashion_mnist_accuracy_by_stage.png}
+\caption{Fashion-MNIST: test accuracy by model and stage (95\% bootstrap CI).}\label{fig:fmnist_stages}
+\end{figure}
+\paragraph{Ranking.} Again the CNN is best (0.9244), now by a much larger margin: 3.46 points above the tuned SVM
+(0.8898, McNemar $p<10^{-30}$) and 3.72 points above the ANN (0.8872). The ANN and the SVM are statistically
+indistinguishable ($p=0.29$). Among classical pipelines the SVM is again selected by CV ($0.8640\pm0.0055$).
+\paragraph{Raw pixels vs PCA.} Tree models again lose accuracy with PCA (e.g.\ XGBoost $0.8985\to0.8720$), but here
+PCA also costs the SVM 0.8 points ($0.8829\to0.8750$) and leaves KNN essentially unchanged ($0.8554\to0.8565$): the
+discarded low-variance directions contain texture details that matter for this dataset. The best classical test
+accuracy is XGBoost on raw pixels (0.8985), above the tuned SVM; because tuning was performed only in PCA space, this
+is a limitation of the protocol rather than evidence against tuning.
+\paragraph{Tuning.} AdaBoost gains 25 points ($0.5682\to0.8174$), bagging 2.2, the SVM 1.5 (CV gain significant,
+corrected $t$-test $p=0.004$), XGBoost 0.3. For KNN the random search did not find a better configuration than the
+default, and for gradient boosting the tuned model is again slightly worse on the test set (0.8600 vs 0.8666).
+
+\section{Confusion matrices}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{cm_mnist.png}\\[2mm]
+\includegraphics[width=\linewidth]{cm_fashion_mnist.png}
+\caption{Confusion matrices of the best classical model (selected by CV) and the CNN on the test sets.}\label{fig:cm}
+\end{figure}
+On MNIST the SVM's most frequent confusions are between similarly drawn digits (7$\to$2: 9 images, 9$\to$4: 8,
+2$\to$7, 4$\to$9 and 7$\to$9: 7 each). The CNN makes only 83 errors in total and they are scattered: its most
+frequent confusions (7$\to$2 and 9$\to$5) occur only 6 times each (Table~\ref{tab:confused} in the appendix), and
+several of its most confident mistakes are genuinely ambiguous digits (Chapter~\ref{ch:xai}). On Fashion-MNIST the
+errors are structured: two thirds of the CNN's 756 errors (503) fall inside the block \{T-shirt/top, pullover, coat,
+shirt\}, the five most frequent confusions all lie in this block for both models, and \emph{shirt} is by far the
+hardest class (CNN recall 0.752, against at least 0.874 for every other class).
+These classes share the same $28\times28$ silhouette and differ in collars, buttons and texture --- precisely the
+classes found most similar in the EDA (Figure~\ref{fig:classsim}).
+
+\section{Hyper-parameters selected}
+\input{tables/cls_params_mnist}
+\input{tables/cls_params_fashion_mnist}
+
+\section{Deep learning training behaviour}
+\begin{figure}[H]\centering
+\includegraphics[width=0.9\linewidth]{dl_training_curves.png}
+\caption{Training and validation accuracy of the ANN and CNN; the dotted line marks the epoch restored by early stopping.}\label{fig:dlcurves}
+\end{figure}
+Early stopping ended training after 12 (ANN) and 13 (CNN) epochs on MNIST and after 19 and 20 epochs on
+Fashion-MNIST. At the restored epoch the gap between training and validation accuracy is at most about one point for all
+four networks (dropout and early stopping keep it small). The 5-fold CV accuracy of the ANN on the full 60k training set was
+$0.9787\pm0.0014$ (MNIST) and $0.8918\pm0.0029$ (Fashion-MNIST), in close agreement with its test accuracies (0.9795 and
+0.8872). (These CV values are not directly comparable with the classical models' CV values, which were computed on
+the 10k tuning subset.) On a 2-core CPU the CNN took 559\,s and 866\,s to train --- the most expensive models in the
+study --- but predicted the 10,000 test images in under one second.
+
+\section{Superconductivity regression}
+\input{tables/reg_final}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{reg_model_comparison.png}
+\caption{Superconductivity: test RMSE (baseline vs tuned, 95\% CI) and train/CV/test $R^2$ of the tuned models.}\label{fig:regcmp}
+\end{figure}
+\paragraph{Ranking.} Selected by GroupKFold CV RMSE, the best model is XGBoost (CV $9.79\pm0.52$\,K; test RMSE
+9.95\,K, $R^2=0.914$). Random forest (CV 9.91, test 9.84\,K), bagging (9.93/9.87) and gradient boosting
+(10.01/9.95) are within about one fold standard deviation of it, and the corrected $t$-tests do not distinguish them
+(Table~\ref{tab:stats}). KNN with distance weighting and the Manhattan metric follows (test 10.47\,K). The linear models
+--- OLS, ridge, lasso and elastic net --- all converge to the same solution (test RMSE $\approx17.6$\,K,
+$R^2\approx0.73$): tuning drove the lasso and elastic-net penalties to almost zero, and OLS selected the
+correlation-filter threshold 1.0, i.e.\ no filtering. Their gap of almost 8\,K to the tree ensembles is a bias effect:
+the relation between composition statistics and $T_c$ is non-linear and regime-dependent. The SVR (13.49\,K) and the ANN
+regressor (13.49\,K) lie in between.
+\paragraph{Comparison with the literature.} \citet{hamidieh2018} reported about 9.5\,K for XGBoost and 17.6\,K for
+multiple regression with repeated random splits. Our linear result agrees closely; our best tree-ensemble error is
+slightly higher, as expected because our test materials are formulas never seen during training (Section~\ref{sec:leakage}).
+\paragraph{Overfitting.} The training RMSE of the ensembles (5.0--5.9\,K) is about half their test RMSE: they fit
+the training formulas much more closely than unseen ones, but the train--test gap does not translate into poor test
+performance --- the CV and test errors agree to within 0.4\,K for every model, which supports the reliability of the
+grouped validation.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{reg_residuals_best.png}
+\caption{Actual vs predicted $T_c$, residuals vs fitted values and residual distribution of the best regressor (test set).}\label{fig:resid}
+\end{figure}
+The residuals of the selected XGBoost model are centred near zero but heteroscedastic: their spread grows with
+the predicted $T_c$, and the model under-predicts many of the highest-$T_c$ materials (points below the diagonal at
+the top right). Chapter~\ref{ch:xai} breaks the error down by $T_c$ range and by material family.

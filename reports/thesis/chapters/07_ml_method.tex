@@ -1,0 +1,65 @@
+\chapter{Machine Learning Methodology}\label{ch:mlmethod}
+\section{Pipelines and leakage prevention}
+Every model is a scikit-learn \texttt{Pipeline} \citep{pedregosa2011}. Learned transformations (PCA, standard scaling,
+correlation filter) are steps of the pipeline; when the pipeline is cross-validated or searched, these steps are
+re-fitted on the training part of every fold. Three further rules prevent leakage:
+(i) the official image test sets and the grouped regression test set are evaluated only after all choices are
+fixed; (ii) EDA uses training data only; (iii) superconductivity folds are grouped by formula.
+
+\begin{algorithm}[H]
+\caption{Experimental protocol for one image dataset and one classical model}
+\KwIn{training set $(X,y)$ (60k), test set $(X_{te},y_{te})$ (10k), base estimator $f$, search space $\Theta$}
+\tcp{Stage 1: baseline on raw pixels}
+fit $f$ with default hyper-parameters on $(X,y)$; record test metrics and time\;
+\tcp{Stage 2: baseline with PCA}
+$P\leftarrow$ Pipeline(PCA(50), $f$); 5-fold stratified CV of $P$ on the 10k tuning subset $(X_s,y_s)$\;
+fit $P$ on $(X,y)$; record test metrics\;
+\tcp{Stage 3: tuned}
+\For{$r=1,\dots,6$}{sample $\theta_r\sim\Theta$ (including the PCA dimension $\in\{35,50,80\}$)\;
+compute 5-fold stratified CV accuracy of $P_{\theta_r}$ on $(X_s,y_s)$\;}
+$\theta^*\leftarrow\argmax_r$ CV$(\theta_r)$; fit $P_{\theta^*}$ on all of $(X,y)$; save it; record test metrics once\;
+\end{algorithm}
+
+\section{Classification models and search spaces}
+\input{tables/search_spaces}
+Default (baseline) settings are the scikit-learn/XGBoost defaults: logistic regression with $C=1$; KNN with $k=5$;
+fully grown CART tree; random forest with 100 trees; RBF-SVM with $C=1$, $\gamma=1/(p\,\Var(X))$; XGBoost with 100
+rounds; bagging of 10 trees; AdaBoost (SAMME) with 50 decision stumps; histogram gradient boosting with 100 iterations.
+The scikit-learn \texttt{HistGradientBoostingClassifier} is used as the ``Gradient Boosting'' model: it implements
+Friedman's algorithm with binned features; the exact-split \texttt{GradientBoostingClassifier} would need
+$10\times100$ trees with exact splits on $60000\times784$ data, which takes hours on the available hardware.
+
+\paragraph{Gradient boosting stability (a documented correction).} Two problems appeared during the experiments
+and are reported here because they are instructive.
+(i) scikit-learn's default \texttt{early\_stopping="auto"} enables early stopping only when $n>10{,}000$. It was
+therefore \emph{off} in the 8,000-row CV folds of the search but \emph{on} in the 60k refit, so the tuned
+\texttt{max\_iter} meant different things in the two settings; the first ``tuned'' MNIST model (0.9460) was worse than
+its baseline. (ii) Switching early stopping off everywhere made search and refit consistent, but the selected
+configuration (learning rate 0.1, 300 iterations, $\lambda=0$) then \emph{diverged} on the full training set: its
+accuracy on the training images fell to 0.883 although its CV accuracy on the 10k subset was 0.941. Staged
+predictions showed accuracy rising until about iteration 100 and decreasing afterwards. The explanation is the Newton
+leaf value $w^*=-G/(H+\lambda)$ (Section~4.8): for confidently classified points the softmax hessians
+$p(1-p)$ become tiny, and with $\lambda=0$ the leaf values can become very large, so the iterations stop decreasing
+the loss. This is precisely the role of XGBoost's default $\lambda=1$. The final protocol enables early stopping
+explicitly in \emph{every} stage; it monitors a 10\% validation split of the training data (never the test set), so search
+folds and refit behave identically, and it stops before such instabilities. Both discarded runs and the final run are
+recorded in the experiment logs. In the regression experiments every CV training fold has more than 10,000 rows, so
+the default early stopping is active identically in search and refit.
+
+\section{Regression models}
+Linear models, KNN and SVR are preceded by \texttt{StandardScaler}; OLS is preceded by the correlation filter. Each
+model is evaluated with default hyper-parameters (baseline) and after \texttt{RandomizedSearchCV} with 10
+configurations and 5-fold \texttt{GroupKFold} on the 17,020 training rows, scored by RMSE. All 12 tuned models are
+refitted on the full training part and evaluated on the 4,177 test rows of unseen formulas. In addition:
+(a) the five models Linear, Ridge, KNN, Random Forest and XGBoost are evaluated with the correlation filter and with
+PCA; (b) Random Forest, XGBoost and KNN are cross-validated with ordinary (random) \texttt{KFold} to measure the
+optimism of non-grouped validation.
+
+\section{Evaluation}
+Classification: training accuracy (on a fixed stratified 10k subset of the training set, to bound the cost of
+KNN/SVM prediction), test accuracy with 95\% bootstrap CI, macro and weighted precision/recall/F1, macro one-vs-rest
+ROC-AUC (from \texttt{predict\_proba}, or from decision scores for the SVM), confusion matrix, 5-fold CV mean and
+standard deviation, training time and prediction time for the 10k test images. Regression: MAE, MSE, RMSE (with
+bootstrap CI), $R^2$ on training and test data, GroupKFold CV RMSE and $R^2$ (mean $\pm$ sd), training and prediction time.
+Statistical tests: McNemar for pairs of classifiers on the same test set; the corrected resampled $t$-test for
+fold-wise CV comparisons (Section 4.13).

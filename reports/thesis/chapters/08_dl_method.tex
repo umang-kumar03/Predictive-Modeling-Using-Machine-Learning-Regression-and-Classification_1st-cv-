@@ -1,0 +1,32 @@
+\chapter{Deep Learning Methodology}\label{ch:dlmethod}
+Neural networks are implemented in Keras 3. The same code runs on the JAX backend (CPU, used for the reported
+experiments) and on the TensorFlow backend with a GPU in Google Colab.
+
+\section{Architectures}
+\begin{table}[H]\centering\small
+\caption{Network architectures.}\label{tab:arch}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lll}\toprule
+Model & Layers & Parameters\\\midrule
+ANN (classifier) & $784\to$Dense 256 (ReLU)$\to$Dropout 0.2$\to$Dense 128 (ReLU)$\to$Dropout 0.2$\to$Dense 10 (softmax) & 235,146\\
+CNN & Conv 32@3$\times$3 (ReLU, same)$\to$MaxPool 2$\to$Conv 64@3$\times$3$\to$MaxPool 2$\to$Flatten (3136) & \\
+ & $\to$Dropout 0.3$\to$Dense 128 (ReLU)$\to$Dropout 0.3$\to$Dense 10 (softmax) & 421,642\\
+ANN (regressor) & $81\to$Dense 128 (ReLU)$\to$Dropout 0.1$\to$Dense 64 (ReLU)$\to$Dense 1 & 18,817\\\bottomrule
+\end{tabular}\end{adjustbox}\end{table}
+Parameter counts: ANN $784\cdot256+256+256\cdot128+128+128\cdot10+10=235{,}146$; CNN
+$(9\cdot32+32)+(9\cdot32\cdot64+64)+(3136\cdot128+128)+(128\cdot10+10)=421{,}642$; regressor
+$81\cdot128+128+128\cdot64+64+65=18{,}817$. Most CNN parameters are in the dense head; the two convolutional layers
+together have only 18,816 parameters thanks to weight sharing.
+
+\section{Training}
+Loss: sparse categorical cross-entropy (classification), mean squared error on the standardised target
+(regression). Optimiser: Adam with learning rate $10^{-3}$, batch size 128 (classification) or 64 (regression).
+Validation: a stratified 10\% split of the \emph{training} images (a random 10\% of the training rows for regression);
+early stopping on the validation loss with patience 4 (classification) or 10 (regression), at most 30 or 200 epochs,
+restoring the best weights. Inputs: pixels scaled to $[0,1]$; regression inputs standardised with a scaler fitted on
+the training rows, and the target standardised by the training mean and standard deviation (inverted at prediction).
+Seeds are fixed with \texttt{keras.utils.set\_random\_seed(42)}.
+
+\section{Uncertainty for neural networks}
+The ANN classifier was additionally evaluated by 5-fold stratified CV on the 60,000 training images, and the ANN
+regressor by 5-fold GroupKFold. For the CNN, 5-fold CV was not run because of CPU cost; its uncertainty is reported by the
+test-set bootstrap CI and McNemar tests. Running CNN cross-validation on a Colab GPU is listed in the future work.

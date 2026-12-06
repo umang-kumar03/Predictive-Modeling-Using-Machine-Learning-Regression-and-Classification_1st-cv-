@@ -1,0 +1,89 @@
+\chapter{Data Preprocessing and Exploratory Data Analysis}\label{ch:prep}
+EDA was performed on \emph{training data only} (the 60,000 training images; the training part of the
+superconductivity group split), so that no modelling decision is informed by the test sets. All numbers below are
+read from \texttt{results/eda\_summary.json}.
+
+\section{Image data}
+\input{tables/eda_images}
+\begin{figure}[H]\centering
+\includegraphics[width=0.48\linewidth]{eda_mnist_samples.png}\hfill
+\includegraphics[width=0.48\linewidth]{eda_fashion_mnist_samples.png}
+\caption{Random training images per class: MNIST (left) and Fashion-MNIST (right).}\label{fig:samples}
+\end{figure}
+\paragraph{Class balance.} MNIST classes are mildly imbalanced (between 5,421 and 6,742 training images per digit);
+Fashion-MNIST is exactly balanced. Accuracy is therefore a meaningful headline metric, and stratified folds keep the
+proportions.
+\paragraph{Pixel distribution.} The intensity distribution is extremely skewed: most pixels are exactly zero
+(background), and non-zero values are skewed towards white for MNIST (39\% of the non-zero pixels are $\ge250$, median 214: pen strokes), while Fashion-MNIST has a much broader
+distribution of grey levels (only 3\% are $\ge250$, median 164: texture and shading). Values are scaled to $[0,1]$ by the constant $1/255$, which learns
+nothing from the data and therefore cannot leak information.
+\begin{figure}[H]\centering
+\includegraphics[width=0.49\linewidth]{eda_mnist_mean_images.png}\hfill
+\includegraphics[width=0.49\linewidth]{eda_fashion_mnist_mean_images.png}
+\caption{Mean training image per class, pixel standard deviation and near-constant pixels (MNIST left, Fashion-MNIST right).}
+\end{figure}
+\paragraph{Near-constant pixels and box plots.} Border pixels are almost always zero; such features carry no information
+and inflate the dimension. Box plots of the per-image ``ink fraction'' show strong class differences (e.g.\ digit 1 and
+sandals use few pixels), so even global statistics are informative.
+\begin{figure}[H]\centering
+\includegraphics[width=0.46\linewidth]{eda_mnist_class_similarity.png}\hfill
+\includegraphics[width=0.46\linewidth]{eda_fashion_mnist_class_similarity.png}
+\caption{Correlation heatmaps of the class-mean images. Fashion-MNIST classes are far more similar to each other
+(pullover, coat and shirt in particular), anticipating the harder classification problem.}\label{fig:classsim}
+\end{figure}
+\paragraph{PCA.} Figure~\ref{fig:pca} shows the cumulative explained variance and the first two principal
+components. 50 components retain 82.5\% of the pixel variance for MNIST and 86.3\% for Fashion-MNIST; 95\% requires
+154 and 188 components respectively. In the PC1--PC2 plane, MNIST digit 1 and 0 separate clearly, while
+Fashion-MNIST footwear (sandal, sneaker, ankle boot) and trousers form clusters and the upper-body garments overlap.
+\begin{figure}[H]\centering
+\includegraphics[width=0.49\linewidth]{eda_mnist_pca_2d.png}\hfill
+\includegraphics[width=0.49\linewidth]{eda_fashion_mnist_pca_2d.png}
+\caption{Training images projected on the first two principal components.}\label{fig:pca}
+\end{figure}
+\paragraph{Preprocessing pipeline (images).} (i) scale by $1/255$; (ii) flatten to $\R^{784}$ for classical models,
+keep $28\times28\times1$ for the CNN; (iii) optional PCA inside a \texttt{Pipeline}, so the mean and principal axes are
+estimated on the training folds only. No duplicate removal or outlier removal is applied to images:
+handwriting variability is the signal to be learned, and the official splits are kept unchanged.
+
+\section{Superconductivity data}
+\input{tables/eda_sc}
+\paragraph{Missing values and duplicates.} There are no missing values. 66 rows are exact duplicates of another row
+(all 81 features and $T_c$ identical) and are removed before splitting; this row-level operation uses no statistics
+of the data and cannot leak information.
+\paragraph{Repeated formulas.} After de-duplication, the 21,197 rows contain only 15,494 distinct chemical formulas;
+2,256 formulas occur more than once, covering 7,959 rows; YBa$_2$Cu$_3$O$_7$ alone appears 110 times with different
+reported $T_c$. Rows with the same formula have \emph{identical} features. A random split would therefore place
+exact feature copies of a test material in the training set. We hold out 20\% of the \emph{formulas} as a test set
+(\texttt{GroupShuffleSplit}; 17,020 training and 4,177 test rows, no shared formula) and use \texttt{GroupKFold} for
+all cross-validation.
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{eda_sc_target.png}
+\caption{Distribution of $T_c$ (training part): right-skewed and bimodal.}\label{fig:tc}
+\end{figure}
+\paragraph{Target.} $T_c$ ranges from $2\times10^{-4}$\,K to 185\,K with median 20\,K and mean 34.6\,K (skewness 0.85).
+The second mode corresponds mainly to the cuprates; 3,142 training rows (18.5\%) exceed 77\,K, the boiling point of
+liquid nitrogen. These high values are physically genuine, so they are kept; only one point is a Tukey (1.5 IQR) outlier.
+\paragraph{Outliers in the features.} The 1.5-IQR rule flags thousands of rows for several features
+(e.g.\ 2,927 for \texttt{std\_Density}) because many features are heavy-tailed. These are not errors but
+compositions containing unusual elements; removing them would bias the sample. Robustness is obtained instead by
+the model choice (trees are invariant to monotone transformations of features) and by standardisation for
+distance-based and linear models.
+\begin{figure}[H]\centering
+\includegraphics[width=0.62\linewidth]{eda_sc_target_corr.png}
+\caption{Pearson correlations of features with $T_c$.}\label{fig:tccorr}
+\end{figure}
+\paragraph{Correlation and multicollinearity.} The strongest linear associations with $T_c$ are the
+(weighted) standard deviation and range of thermal conductivity ($r=0.72$, $0.69$) and the (weighted) mean valence
+($r=-0.63$). 29 feature pairs have $|r|>0.95$, and the variance inflation factor exceeds 10 for \emph{every one} of the
+81 features (maximum about 8,500 for \texttt{wtd\_mean\_fie}). This is expected --- the features are ten statistics of
+the same eight properties --- and has two consequences: OLS coefficients are unstable (Section 4.2), and
+importance measures may split credit arbitrarily between correlated features (Chapter~\ref{ch:xai}).
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{eda_sc_pca.png}
+\caption{PCA of the standardised features: 17 components explain 95\% of the variance.}
+\end{figure}
+\paragraph{Feature engineering and selection.} Three representations are compared inside cross-validation:
+(a) all 81 features; (b) a correlation filter which, scanning the features in order, keeps a feature only if its
+absolute correlation with every already-kept feature is at most 0.95 (fitted on training folds only); (c) PCA on
+standardised features retaining 95\% of the variance. OLS always uses the correlation filter (its threshold is tuned),
+because the full design matrix is nearly singular.

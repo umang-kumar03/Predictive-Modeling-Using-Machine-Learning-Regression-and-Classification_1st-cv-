@@ -1,0 +1,198 @@
+classification table (58, 23)
+regression table (36, 25)
+              dataset                                       test                                              comparison   statistic        p_value  mean_difference  b_A_right_B_wrong  c_A_wrong_B_right
+0               mnist         corrected paired t-test (CV folds)                     AdaBoost: tuned_pca vs baseline_pca   15.455898   1.022705e-04         0.310300                NaN                NaN
+1               mnist         corrected paired t-test (CV folds)                      Bagging: tuned_pca vs baseline_pca    6.485135   2.914660e-03         0.052100                NaN                NaN
+2               mnist         corrected paired t-test (CV folds)                Decision Tree: tuned_pca vs baseline_pca   -0.026820   9.798880e-01        -0.000200                NaN                NaN
+3               mnist         corrected paired t-test (CV folds)            Gradient Boosting: tuned_pca vs baseline_pca    0.174512   8.699398e-01         0.000400                NaN                NaN
+4               mnist         corrected paired t-test (CV folds)                          KNN: tuned_pca vs baseline_pca    0.576018   5.954603e-01         0.000900                NaN                NaN
+5               mnist         corrected paired t-test (CV folds)          Logistic Regression: tuned_pca vs baseline_pca    2.918063   4.332728e-02         0.006900                NaN                NaN
+6               mnist         corrected paired t-test (CV folds)                Random Forest: tuned_pca vs baseline_pca    0.000000   1.000000e+00         0.000000                NaN                NaN
+7               mnist         corrected paired t-test (CV folds)                          SVM: tuned_pca vs baseline_pca    2.754067   5.116024e-02         0.004100                NaN                NaN
+8               mnist         corrected paired t-test (CV folds)                      XGBoost: tuned_pca vs baseline_pca    3.598084   2.279700e-02         0.008300                NaN                NaN
+9               mnist                         McNemar (test set)                           CNN [deep] vs SVM [tuned_pca]   21.367521   3.791398e-06         0.005100               84.0               33.0
+10              mnist                         McNemar (test set)                                CNN [deep] vs ANN [deep]   78.715054   7.174675e-19         0.012200              154.0               32.0
+11              mnist                         McNemar (test set)                           ANN [deep] vs SVM [tuned_pca]   34.265734   4.807726e-09        -0.007100               36.0              107.0
+12              mnist                         McNemar (test set)                SVM [baseline_raw] vs SVM [baseline_pca]   22.367647   2.251348e-06        -0.004000               14.0               54.0
+13              mnist                         McNemar (test set)  Random Forest [tuned_pca] vs Decision Tree [tuned_pca]  866.841900  1.585417e-190         0.105600             1170.0              114.0
+14              mnist                         McNemar (test set)      Logistic Regression [tuned_pca] vs SVM [tuned_pca]  657.026761  6.621277e-145        -0.068400               13.0              697.0
+15      fashion_mnist         corrected paired t-test (CV folds)                     AdaBoost: tuned_pca vs baseline_pca   15.017851   1.145488e-04         0.226800                NaN                NaN
+16      fashion_mnist         corrected paired t-test (CV folds)                      Bagging: tuned_pca vs baseline_pca    4.865542   8.246198e-03         0.026900                NaN                NaN
+17      fashion_mnist         corrected paired t-test (CV folds)                Decision Tree: tuned_pca vs baseline_pca    2.652141   5.685457e-02         0.018600                NaN                NaN
+18      fashion_mnist         corrected paired t-test (CV folds)            Gradient Boosting: tuned_pca vs baseline_pca    1.043142   3.557762e-01         0.002900                NaN                NaN
+19      fashion_mnist         corrected paired t-test (CV folds)                          KNN: tuned_pca vs baseline_pca   -0.101731   9.238655e-01        -0.000300                NaN                NaN
+20      fashion_mnist         corrected paired t-test (CV folds)          Logistic Regression: tuned_pca vs baseline_pca    1.537552   1.989765e-01         0.002500                NaN                NaN
+21      fashion_mnist         corrected paired t-test (CV folds)                Random Forest: tuned_pca vs baseline_pca    1.158648   3.110608e-01         0.002100                NaN                NaN
+22      fashion_mnist         corrected paired t-test (CV folds)                          SVM: tuned_pca vs baseline_pca    6.068694   3.723729e-03         0.013700                NaN                NaN
+23      fashion_mnist         corrected paired t-test (CV folds)                      XGBoost: tuned_pca vs baseline_pca    3.407771   2.708287e-02         0.009000                NaN                NaN
+24      fashion_mnist                         McNemar (test set)                           CNN [deep] vs SVM [tuned_pca]  157.440476   4.101105e-36         0.034600              551.0              205.0
+25      fashion_mnist                         McNemar (test set)                                CNN [deep] vs ANN [deep]  187.012228   1.427328e-42         0.037200              554.0              182.0
+26      fashion_mnist                         McNemar (test set)                           ANN [deep] vs SVM [tuned_pca]    1.116071   2.907660e-01        -0.002600              267.0              293.0
+27      fashion_mnist                         McNemar (test set)                SVM [baseline_raw] vs SVM [baseline_pca]   18.720000   1.513863e-05         0.007900              202.0              123.0
+28      fashion_mnist                         McNemar (test set)  Random Forest [tuned_pca] vs Decision Tree [tuned_pca]  530.179211  2.582025e-117         0.086100             1128.0              267.0
+29      fashion_mnist                         McNemar (test set)      Logistic Regression [tuned_pca] vs SVM [tuned_pca]  310.201156   1.974260e-69        -0.051900              173.0              692.0
+30  superconductivity  corrected paired t-test (GroupKFold RMSE)                     Linear Regression vs XGBoost (best)   21.612575   2.711141e-05         8.002240                NaN                NaN
+31  superconductivity  corrected paired t-test (GroupKFold RMSE)                                 Ridge vs XGBoost (best)   21.595928   2.719451e-05         8.002089                NaN                NaN
+32  superconductivity  corrected paired t-test (GroupKFold RMSE)                                 Lasso vs XGBoost (best)   21.461521   2.787721e-05         8.005810                NaN                NaN
+33  superconductivity  corrected paired t-test (GroupKFold RMSE)                           Elastic Net vs XGBoost (best)   22.713694   2.225404e-05         8.087271                NaN                NaN
+34  superconductivity  corrected paired t-test (GroupKFold RMSE)                                   KNN vs XGBoost (best)    4.040671   1.559535e-02         0.843810                NaN                NaN
+35  superconductivity  corrected paired t-test (GroupKFold RMSE)                         Decision Tree vs XGBoost (best)   16.600159   7.713792e-05         2.965716                NaN                NaN
+36  superconductivity  corrected paired t-test (GroupKFold RMSE)                         Random Forest vs XGBoost (best)    1.736452   1.574898e-01         0.119560                NaN                NaN
+37  superconductivity  corrected paired t-test (GroupKFold RMSE)                                   SVR vs XGBoost (best)    7.990048   1.330179e-03         4.097786                NaN                NaN
+38  superconductivity  corrected paired t-test (GroupKFold RMSE)                               Bagging vs XGBoost (best)    1.991311   1.172749e-01         0.141806                NaN                NaN
+39  superconductivity  corrected paired t-test (GroupKFold RMSE)                     Gradient Boosting vs XGBoost (best)    4.205952   1.363043e-02         0.223187                NaN                NaN
+40  superconductivity  corrected paired t-test (GroupKFold RMSE)                                   ANN vs XGBoost (best)    4.049804   1.547822e-02         3.312133                NaN                NaN
+             n       MAE      bias
+Tc range                          
+<10 K     1561  2.658704 -1.526562
+10-30 K    923  5.340591 -1.555890
+30-77 K    941  8.420225  0.570351
+>77 K      752  8.803133  6.722052
+                          n       MAE      bias
+family                                         
+cuprate (Cu+O)         2032  8.408436  0.474870
+iron-based (Fe+As/Se)   305  5.545521  1.490696
+other                  1840  2.633514  0.191867
+mnist explainability done
+fashion_mnist explainability done
+                            feature  rf_impurity  xgb_gain  perm_rmse_increase  perm_std  mean_abs_shap
+67        range_ThermalConductivity     0.193333  0.774969           17.856718  0.326483      18.454823
+64    wtd_gmean_ThermalConductivity     0.026385  0.047398            2.664560  0.096057       3.786871
+31                     mean_Density     0.003879  0.006075            0.970424  0.090882       1.777274
+27              range_atomic_radius     0.066283  0.014876            1.918896  0.089532       1.708814
+74                wtd_gmean_Valence     0.027163  0.007215            1.329042  0.049427       1.677234
+50         wtd_std_ElectronAffinity     0.031888  0.005312            1.918481  0.079199       1.583585
+72                 wtd_mean_Valence     0.039016  0.005117            1.097913  0.043139       1.338235
+39                      std_Density     0.006330  0.015168            1.015081  0.050711       1.186475
+66  wtd_entropy_ThermalConductivity     0.013512  0.004074            0.933675  0.027764       1.176250
+33                    gmean_Density     0.006164  0.007546            1.038842  0.097880       1.129699
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+image learning curves done
+regression learning curves done
+{
+  "best_regressor": "XGBoost",
+  "mnist_cnn_errors": {
+    "n_errors": 83,
+    "median_conf_correct": 0.9999954700469971,
+    "median_conf_wrong": 0.7356328368186951
+  },
+  "fashion_mnist_cnn_errors": {
+    "n_errors": 756,
+    "median_conf_correct": 0.9997020959854126,
+    "median_conf_wrong": 0.7163881063461304
+  },
+  "superconductivity_shap": {
+    "top_features_shap": [
+      "range_ThermalConductivity",
+      "wtd_gmean_ThermalConductivity",
+      "mean_Density",
+      "range_atomic_radius",
+      "wtd_gmean_Valence",
+      "wtd_std_ElectronAffinity",
+      "wtd_mean_Valence",
+      "std_Density",
+      "wtd_entropy_ThermalConductivity",
+      "gmean_Density"
+    ],
+    "base_value": 34.66261672973633
+  }
+}

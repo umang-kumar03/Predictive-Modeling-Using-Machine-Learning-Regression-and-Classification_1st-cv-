@@ -1,0 +1,47 @@
+\chapter{Introduction}\label{ch:intro}
+Supervised machine learning estimates a mapping from inputs to outputs using labelled examples. The two
+canonical problems are \emph{classification}, where the output is a category, and \emph{regression}, where it is
+a real number. Although the algorithms are now available in mature software libraries
+\citep{pedregosa2011,chen2016}, obtaining a reliable model --- and an honest estimate of how well it will perform
+on new data --- remains a methodological problem: decisions about preprocessing, feature engineering,
+hyper-parameters and validation can each bias the reported performance if they are informed, even
+indirectly, by the test data \citep{kaufman2012,cawley2010}.
+
+This thesis builds and studies a complete, reproducible supervised-learning pipeline on three public datasets
+chosen to stress different aspects of the problem:
+\begin{itemize}
+\item \textbf{MNIST} \citep{lecun1998}: 70,000 handwritten digits. A well-understood benchmark on which simple
+models already work well, so differences between methods are subtle.
+\item \textbf{Fashion-MNIST} \citep{xiao2017}: 70,000 images of clothing in exactly the MNIST format but considerably
+harder, because several classes share the same silhouette.
+\item \textbf{UCI Superconductivity} \citep{hamidieh2018}: 21,263 superconductors described by 81 features
+derived from their chemical formula; the target is the critical temperature $T_c$. The features are strongly
+collinear and the same formula appears many times, which creates a subtle leakage risk.
+\end{itemize}
+Eleven classifiers (logistic regression, $k$-nearest neighbours, decision tree, random forest, support vector
+machine, XGBoost, bagging, AdaBoost, gradient boosting, a multilayer perceptron and a convolutional neural network)
+and twelve regressors (OLS, ridge, lasso, elastic net, KNN, decision tree, random forest, SVR, XGBoost, bagging,
+gradient boosting and a neural network) are implemented, tuned and compared.
+
+Being a thesis in mathematics, the work places particular emphasis on the mathematical foundations of each
+method (Chapter~\ref{ch:math}): the optimisation problems they solve, their derivations, and the statistical
+reasoning behind validation and model comparison. All experimental numbers in Chapters
+\ref{ch:results}--\ref{ch:xai} were produced by the code accompanying this thesis; tables are generated directly from the
+experiment logs.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item A leakage-free, end-to-end pipeline in which every learned transformation is fitted inside cross-validation
+folds, the official image test sets are used only once, and the regression test set and folds are grouped by chemical formula.
+\item A systematic comparison of 23 models along several axes: raw pixels vs PCA, default vs tuned
+hyper-parameters, linear vs non-linear, single vs ensemble models, classical vs deep learning, accuracy vs cost.
+\item Uncertainty quantification (bootstrap confidence intervals, McNemar tests, corrected resampled $t$-tests)
+instead of rankings based on a single number.
+\item An explainability analysis (feature/permutation importance, SHAP, misclassification and occlusion analysis).
+\item A documented code base, executed notebooks and an interactive web application that serve every trained model.
+\end{enumerate}
+
+\paragraph{Organisation.} Chapter~\ref{ch:problem} states the problem and objectives; Chapter~\ref{ch:lit} reviews
+related work; Chapter~\ref{ch:math} develops the mathematics; Chapters~\ref{ch:data}--\ref{ch:setup} describe the
+data, preprocessing, methodology and experimental setup; Chapters~\ref{ch:results}--\ref{ch:xai} report and analyse
+the results; Chapter~\ref{ch:conclusion} discusses limitations and future work and concludes.

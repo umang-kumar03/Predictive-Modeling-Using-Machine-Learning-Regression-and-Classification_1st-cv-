@@ -1,0 +1,15 @@
+\begin{table}[H]\centering\small
+\caption{MNIST: test accuracy of every model in every stage (official 10k test set).}\label{tab:stages_mnist}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lcccc}\toprule Model & baseline (raw) & baseline (PCA 50) & tuned (PCA) & deep\\\midrule
+CNN & -- & -- & -- & 0.9917\\
+SVM & 0.9792 & 0.9832 & 0.9866 & --\\
+ANN & -- & -- & -- & 0.9795\\
+KNN & 0.9688 & 0.9748 & 0.9750 & --\\
+XGBoost & 0.9784 & 0.9664 & 0.9709 & --\\
+Random Forest & 0.9704 & 0.9548 & 0.9548 & --\\
+Gradient Boosting & 0.9779 & 0.9661 & 0.9460 & --\\
+Bagging & 0.9382 & 0.9142 & 0.9444 & --\\
+AdaBoost & 0.5756 & 0.6083 & 0.9202 & --\\
+Logistic Regression & 0.9262 & 0.9117 & 0.9182 & --\\
+Decision Tree & 0.8754 & 0.8466 & 0.8492 & --\\
+\bottomrule\end{tabular}\end{adjustbox}\end{table}

@@ -1,0 +1,12 @@
+\begin{table}[H]\centering\small
+\caption{EDA summary of the superconductivity data (training part unless stated).}\label{tab:eda_sc}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{ll}\toprule
+Rows after removing 66 exact duplicates (all data) & 21,197\\
+Training / test rows (group split by formula) & 17,020 / 4,177\\
+Distinct formulas / formulas repeated / rows in repeated formulas (all data) & 15,494 / 2,256 / 7,959\\
+Missing values & 0\\
+$T_c$: mean / median / sd / skewness & 34.65 / 20.00 / 34.37 / 0.85 K\\
+$T_c$: min / max / rows above 77\,K & 0.0002 / 185 K / 3,142\\
+Feature pairs with $|r|>0.95$ / features with VIF$>10$ & 29 / 81\\
+PCA: components for 95\% variance / variance of PC1 & 17 / 39.1\%\\
+\bottomrule\end{tabular}\end{adjustbox}\end{table}

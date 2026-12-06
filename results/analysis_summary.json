@@ -1,0 +1,28 @@
+{
+  "best_regressor": "XGBoost",
+  "mnist_cnn_errors": {
+    "n_errors": 83,
+    "median_conf_correct": 0.9999954700469971,
+    "median_conf_wrong": 0.7356328368186951
+  },
+  "fashion_mnist_cnn_errors": {
+    "n_errors": 756,
+    "median_conf_correct": 0.9997020959854126,
+    "median_conf_wrong": 0.7163881063461304
+  },
+  "superconductivity_shap": {
+    "top_features_shap": [
+      "range_ThermalConductivity",
+      "wtd_gmean_ThermalConductivity",
+      "mean_Density",
+      "range_atomic_radius",
+      "wtd_gmean_Valence",
+      "wtd_std_ElectronAffinity",
+      "wtd_mean_Valence",
+      "std_Density",
+      "wtd_entropy_ThermalConductivity",
+      "gmean_Density"
+    ],
+    "base_value": 34.66261672973633
+  }
+}

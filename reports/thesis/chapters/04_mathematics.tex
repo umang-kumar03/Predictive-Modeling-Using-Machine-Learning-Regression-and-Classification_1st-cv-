@@ -1,0 +1,338 @@
+\chapter{Mathematical Foundations}\label{ch:math}
+
+Throughout, $\mathcal{D}=\{(\x_i,y_i)\}_{i=1}^n$ is a training sample drawn i.i.d.\ from an unknown
+distribution $P$ on $\mathcal{X}\times\mathcal{Y}$, with $\mathcal{X}\subseteq\R^p$. For regression
+$\mathcal{Y}=\R$; for $K$-class classification $\mathcal{Y}=\{1,\dots,K\}$. $X\in\R^{n\times p}$ is the design
+matrix with rows $\x_i^\top$ and $\bm y=(y_1,\dots,y_n)^\top$. A learning algorithm maps $\mathcal{D}$ to a
+predictor $\hat f$; its quality is the \emph{risk} $R(\hat f)=\E_{(\x,y)\sim P}\,L(y,\hat f(\x))$ for a loss $L$,
+which we estimate from data the model has not seen.
+
+\section{Empirical risk minimisation and the bias--variance trade-off}
+Most methods in this thesis solve a regularised empirical risk minimisation problem
+\begin{equation}
+\hat f=\argmin_{f\in\mathcal F}\ \frac1n\sum_{i=1}^n L\big(y_i,f(\x_i)\big)+\lambda\,\Omega(f),
+\end{equation}
+where $\mathcal F$ is the hypothesis class and $\Omega$ penalises complexity.
+
+\begin{proposition}[Bias--variance decomposition]
+Let $y=f(\x)+\varepsilon$ with $\E[\varepsilon]=0$, $\Var(\varepsilon)=\sigma^2$, and let $\hat f$ be trained on a
+random sample independent of the test point. Then, for fixed $\x$,
+\begin{equation}
+\E\big[(y-\hat f(\x))^2\big]=\sigma^2+\big(f(\x)-\E\hat f(\x)\big)^2+\E\big[(\hat f(\x)-\E\hat f(\x))^2\big].
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write $y-\hat f=(y-f)+(f-\E\hat f)+(\E\hat f-\hat f)$. Expand the square; the cross terms vanish because
+$\E[\varepsilon]=0$, $\varepsilon$ is independent of $\hat f$, and $\E[\E\hat f-\hat f]=0$.
+\end{proof}
+Flexible models (deep trees, $1$-NN) have small bias but large variance; rigid models (linear) the opposite.
+Regularisation, averaging (bagging) and early stopping trade a little bias for a large variance reduction
+\citep{geman1992,hastie2009}.
+
+\section{Linear regression}
+\subsection{Ordinary least squares}
+OLS minimises $J(\bm\beta)=\lVert\bm y-X\bm\beta\rVert_2^2$. Since $\nabla J=-2X^\top(\bm y-X\bm\beta)$ and
+$\nabla^2J=2X^\top X\succeq0$, the minimisers solve the \emph{normal equations}
+\begin{equation}
+X^\top X\,\hat{\bm\beta}=X^\top\bm y\quad\Longrightarrow\quad \hat{\bm\beta}=(X^\top X)^{-1}X^\top\bm y\quad(\text{if }X\text{ has full column rank}).
+\end{equation}
+Geometrically $X\hat{\bm\beta}=H\bm y$ with the hat matrix $H=X(X^\top X)^{-1}X^\top$, the orthogonal projection onto
+$\operatorname{col}(X)$. Under the Gauss--Markov assumptions (linearity, $\E[\bm\varepsilon]=0$,
+$\operatorname{Cov}(\bm\varepsilon)=\sigma^2I$, fixed full-rank $X$), $\hat{\bm\beta}$ is unbiased with
+$\operatorname{Cov}(\hat{\bm\beta})=\sigma^2(X^\top X)^{-1}$ and is the best linear unbiased estimator.
+
+\paragraph{Multicollinearity.} With the SVD $X=U\Sigma V^\top$,
+$\operatorname{Cov}(\hat{\bm\beta})=\sigma^2\sum_j \sigma_j^{-2}\bm v_j\bm v_j^\top$; a near-zero singular value
+inflates the variance in direction $\bm v_j$. For standardised features the variance inflation factor of
+feature $j$ is $\mathrm{VIF}_j=1/(1-R_j^2)=[R^{-1}]_{jj}$, where $R$ is the correlation matrix and $R_j^2$ the
+coefficient of determination of feature $j$ regressed on the others. The superconductivity features are
+extremely collinear (Chapter~\ref{ch:prep}), which is why regularisation is essential.
+\emph{Complexity:} $O(np^2+p^3)$.
+
+\subsection{Ridge regression ($L_2$)}
+\citet{hoerl1970} add $\alpha\lVert\bm\beta\rVert_2^2$:
+\begin{equation}
+\hat{\bm\beta}^{\text{ridge}}=\argmin_{\bm\beta}\lVert\bm y-X\bm\beta\rVert_2^2+\alpha\lVert\bm\beta\rVert_2^2=(X^\top X+\alpha I)^{-1}X^\top\bm y .
+\end{equation}
+$X^\top X+\alpha I$ is positive definite for every $\alpha>0$, so the solution always exists and is unique. In the
+SVD basis, $X\hat{\bm\beta}^{\text{ridge}}=\sum_j \bm u_j\,\frac{\sigma_j^2}{\sigma_j^2+\alpha}\,\bm u_j^\top\bm y$:
+ridge shrinks most strongly the directions of smallest variance, exactly those that OLS estimates worst.
+Ridge is also the MAP estimate under a Gaussian prior $\bm\beta\sim N(0,\tfrac{\sigma^2}{\alpha}I)$.
+
+\subsection{Lasso ($L_1$) and Elastic Net}
+The lasso \citep{tibshirani1996} solves $\min_{\bm\beta}\frac1{2n}\lVert\bm y-X\bm\beta\rVert_2^2+\alpha\lVert\bm\beta\rVert_1$.
+The objective is convex but not differentiable at $\beta_j=0$. For an orthonormal design the solution is the
+\emph{soft-thresholding} of the OLS coefficients,
+\begin{equation}
+\hat\beta_j=\operatorname{sign}(\hat\beta_j^{\text{OLS}})\big(|\hat\beta_j^{\text{OLS}}|-\alpha\big)_+ ,
+\end{equation}
+which follows from the subgradient optimality condition $0\in -\tfrac1n\bm x_j^\top(\bm y-X\bm\beta)+\alpha\,\partial|\beta_j|$.
+Hence coefficients become exactly zero: the lasso performs feature selection. In general it is solved by cyclic
+coordinate descent, applying the same soft-thresholding update to one coordinate at a time. Geometrically, the
+$\ell_1$ ball has corners on the axes, where the elliptical RSS contours tend to touch it.
+The Elastic Net \citep{zou2005} combines both penalties,
+\begin{equation}
+\min_{\bm\beta}\ \frac1{2n}\lVert\bm y-X\bm\beta\rVert_2^2+\alpha\rho\lVert\bm\beta\rVert_1+\frac{\alpha(1-\rho)}2\lVert\bm\beta\rVert_2^2,\qquad \rho\in[0,1],
+\end{equation}
+which is strictly convex for $\rho<1$ and tends to select groups of correlated features together instead of
+picking one arbitrarily (the lasso's behaviour under collinearity).
+
+\section{Logistic regression, sigmoid, softmax and cross-entropy}
+\subsection{Binary case}
+Model the log-odds linearly: $\log\frac{P(y=1\mid\x)}{P(y=0\mid\x)}=\w^\top\x+b$, i.e.
+$P(y=1\mid\x)=\sigma(\w^\top\x+b)$ with the \emph{sigmoid} $\sigma(z)=1/(1+e^{-z})$, which satisfies
+$\sigma'(z)=\sigma(z)(1-\sigma(z))$. The negative log-likelihood of Bernoulli observations is the
+\emph{binary cross-entropy}
+\begin{equation}
+\ell(\w)=-\sum_{i=1}^n\big[y_i\log\pi_i+(1-y_i)\log(1-\pi_i)\big],\qquad \pi_i=\sigma(\w^\top\x_i).
+\end{equation}
+Using $\sigma'=\sigma(1-\sigma)$, $\nabla\ell=X^\top(\bm\pi-\bm y)$ and $\nabla^2\ell=X^\top WX$ with
+$W=\operatorname{diag}(\pi_i(1-\pi_i))\succeq0$; $\ell$ is convex, so any stationary point is a global minimum.
+Newton's method on $\ell$ is iteratively re-weighted least squares.
+
+\subsection{Multinomial (softmax) regression}
+For $K$ classes let $z_k=\w_k^\top\x+b_k$ and
+\begin{equation}
+P(y=k\mid\x)=\operatorname{softmax}(\bm z)_k=\frac{e^{z_k}}{\sum_{j=1}^Ke^{z_j}}.
+\end{equation}
+Softmax is invariant to adding a constant to all $z_k$ (used in practice for numerical stability:
+subtract $\max_k z_k$), and for $K=2$ reduces to the sigmoid of $z_1-z_2$. With one-hot targets $\bm t_i$ the
+\emph{cross-entropy loss} is $\mathcal L=-\sum_i\sum_k t_{ik}\log p_{ik}$. Its gradient with respect to the logits
+has the remarkably simple form
+\begin{equation}
+\frac{\partial\mathcal L_i}{\partial z_{ik}}=p_{ik}-t_{ik},
+\end{equation}
+because $\partial p_{k}/\partial z_{j}=p_k(\delta_{kj}-p_j)$. scikit-learn minimises
+$\mathcal L+\frac1{2C}\lVert W\rVert_F^2$ with L-BFGS; $C$ is the inverse regularisation strength that we tune.
+Cross-entropy is also the loss of the output layer of our neural networks.
+
+\section{$k$-nearest neighbours and Euclidean distance}
+KNN \citep{cover1967} stores the training set. For a query $\x$ let $N_k(\x)$ be the indices of the $k$ closest
+training points under a metric $d$; the classifier predicts the majority label in $N_k(\x)$ and the regressor
+$\hat y=\frac1k\sum_{i\in N_k(\x)}y_i$ (or a $1/d$-weighted average). We use the Minkowski distance
+$d_q(\x,\x')=\big(\sum_j|x_j-x'_j|^q\big)^{1/q}$, with $q=2$ (Euclidean) and $q=1$ (Manhattan) tuned.
+The Euclidean distance satisfies $\lVert\x-\x'\rVert^2=\lVert\x\rVert^2+\lVert\x'\rVert^2-2\x^\top\x'$, which is how it
+is computed efficiently in matrix form. The method is scale-dependent (features must be standardised) and
+suffers from the curse of dimensionality: in high dimension, distances between random points concentrate, so
+removing noisy directions by PCA can improve accuracy. Training is $O(1)$; a brute-force query costs $O(np)$.
+Small $k$ means low bias/high variance; Cover and Hart showed that the asymptotic error of 1-NN is at most twice
+the Bayes error.
+
+\section{Decision trees: Gini index, entropy and information gain}
+CART \citep{breiman1984} recursively partitions $\mathcal X$ by axis-aligned splits $x_j\le s$. At a node $m$
+with class proportions $\hat p_{mk}$ the impurity is measured by
+\begin{equation}
+\text{Gini: } G_m=\sum_k\hat p_{mk}(1-\hat p_{mk})=1-\sum_k\hat p_{mk}^2,\qquad
+\text{Entropy: } H_m=-\sum_k\hat p_{mk}\log_2\hat p_{mk}.
+\end{equation}
+Both vanish for a pure node and are maximal for the uniform distribution ($G=1-1/K$, $H=\log_2K$). A split of a
+node of size $N_m$ into children $L,R$ is chosen to maximise the impurity decrease; with entropy this is the
+\emph{information gain}
+\begin{equation}
+\mathrm{IG}=H_m-\frac{N_L}{N_m}H_L-\frac{N_R}{N_m}H_R ,
+\end{equation}
+the mutual information between the split indicator and the label in the node. For regression the impurity is the
+within-node variance and the leaf predicts the mean. Finding the globally optimal tree is NP-hard, so the greedy
+search over all $p$ features and thresholds is used, costing $O(pn\log n)$ per level with pre-sorting.
+Fully grown trees have zero training error and very high variance; \texttt{max\_depth} and
+\texttt{min\_samples\_leaf} (both tuned) act as regularisers.
+
+\section{Support vector machines}
+\subsection{Maximum margin classifier}
+For linearly separable binary data with $y_i\in\{-1,+1\}$, the distance of $\x_i$ from the hyperplane
+$\w^\top\x+b=0$ is $y_i(\w^\top\x_i+b)/\lVert\w\rVert$. Fixing the scale by $\min_iy_i(\w^\top\x_i+b)=1$, maximising
+the margin $2/\lVert\w\rVert$ is equivalent to
+\begin{equation}
+\min_{\w,b}\ \tfrac12\lVert\w\rVert^2\quad\text{s.t.}\quad y_i(\w^\top\x_i+b)\ge1,\ i=1,\dots,n.
+\end{equation}
+\subsection{Soft margin primal}
+Allowing violations $\xi_i\ge0$ \citep{cortes1995}:
+\begin{equation}
+\min_{\w,b,\bm\xi}\ \tfrac12\lVert\w\rVert^2+C\sum_{i=1}^n\xi_i\quad\text{s.t.}\quad y_i(\w^\top\phi(\x_i)+b)\ge1-\xi_i,\ \ \xi_i\ge0,
+\end{equation}
+equivalently $\min\ \frac12\lVert\w\rVert^2+C\sum_i\max(0,1-y_if(\x_i))$ --- hinge loss plus $L_2$ penalty.
+\subsection{Dual formulation}
+The Lagrangian is
+$\mathcal L=\frac12\lVert\w\rVert^2+C\sum\xi_i-\sum\alpha_i[y_i(\w^\top\phi(\x_i)+b)-1+\xi_i]-\sum\mu_i\xi_i$ with
+$\alpha_i,\mu_i\ge0$. Stationarity gives $\w=\sum_i\alpha_iy_i\phi(\x_i)$, $\sum_i\alpha_iy_i=0$ and
+$\alpha_i=C-\mu_i\in[0,C]$. Substituting,
+\begin{equation}
+\max_{\bm\alpha}\ \sum_i\alpha_i-\frac12\sum_{i,j}\alpha_i\alpha_jy_iy_jK(\x_i,\x_j)\quad\text{s.t.}\quad 0\le\alpha_i\le C,\ \ \sum_i\alpha_iy_i=0,
+\end{equation}
+a convex quadratic programme (solved by SMO in libsvm). The KKT complementary-slackness conditions imply
+$\alpha_i=0$ for points strictly outside the margin, so the decision function
+$f(\x)=\sum_{i\in SV}\alpha_iy_iK(\x_i,\x)+b$ depends only on the \emph{support vectors}.
+\subsection{Kernels}
+Since the data enter only through inner products, we may replace $\phi(\x)^\top\phi(\x')$ by a kernel $K$; by
+Mercer's theorem any symmetric positive semi-definite $K$ corresponds to an inner product in some feature space.
+We use the RBF kernel $K(\x,\x')=\exp(-\gamma\lVert\x-\x'\rVert^2)$, whose feature space is infinite-dimensional.
+$\gamma$ controls the width (large $\gamma$: wiggly boundary, high variance) and $C$ the penalty on violations.
+Multi-class SVC uses one-vs-one voting over $\binom{K}{2}=45$ binary machines. Training costs between
+$O(n^2)$ and $O(n^3)$, prediction $O(n_{SV}\,p)$.
+\subsection{Support vector regression}
+SVR \citep{smola2004} uses the $\varepsilon$-insensitive loss $|y-f(\x)|_\varepsilon=\max(0,|y-f(\x)|-\varepsilon)$:
+$\min\frac12\lVert\w\rVert^2+C\sum(\xi_i+\xi_i^*)$ s.t.\ $y_i-f(\x_i)\le\varepsilon+\xi_i$,
+$f(\x_i)-y_i\le\varepsilon+\xi_i^*$, with an analogous dual in $\alpha_i-\alpha_i^*$.
+
+\section{Bootstrap sampling, bagging and random forests}
+\paragraph{Bootstrap.} A bootstrap sample draws $n$ points from $\mathcal D$ with replacement \citep{efron1979}.
+A given point is left out with probability $(1-1/n)^n\to e^{-1}\approx0.368$, so each sample contains about
+63.2\% distinct points; the rest are \emph{out-of-bag}. The bootstrap distribution of a statistic approximates its
+sampling distribution; we use the percentile interval $[\hat\theta^*_{(\alpha/2)},\hat\theta^*_{(1-\alpha/2)}]$ of
+$B=1000$ resampled test metrics as a 95\% confidence interval.
+\paragraph{Bagging.} \citet{breiman1996} averages $B$ models fitted on bootstrap samples,
+$\hat f_{\text{bag}}(\x)=\frac1B\sum_b\hat f^{*b}(\x)$ (majority vote for classes). If each model has variance
+$\sigma^2$ and pairwise correlation $\rho$,
+\begin{equation}
+\Var\Big(\frac1B\sum_b\hat f^{*b}\Big)=\rho\sigma^2+\frac{1-\rho}{B}\sigma^2 ,
+\end{equation}
+so bagging reduces variance (bias is unchanged) and helps most for unstable, low-bias learners such as deep trees.
+\paragraph{Random forests} \citep{breiman2001} additionally choose each split among a random subset of
+\texttt{max\_features} candidate features, lowering $\rho$ and therefore the first term. Permutation importance
+was introduced in the same paper.
+
+\section{Boosting}
+\subsection{AdaBoost (SAMME)}
+AdaBoost \citep{freund1997} fits weak learners sequentially on re-weighted data. The multi-class SAMME variant
+\citep{hastie2009samme} used here: initialise $w_i=1/n$; for $m=1,\dots,M$ fit $G_m$ with weights $w_i$, compute
+$\mathrm{err}_m=\sum_iw_i\mathbb 1[y_i\ne G_m(\x_i)]/\sum_iw_i$, set
+$\alpha_m=\eta\big[\log\frac{1-\mathrm{err}_m}{\mathrm{err}_m}+\log(K-1)\big]$ and update
+$w_i\leftarrow w_i\exp(\alpha_m\mathbb 1[y_i\ne G_m(\x_i)])$. The final classifier is
+$\arg\max_k\sum_m\alpha_m\mathbb 1[G_m(\x)=k]$. A weak learner must be better than random guessing,
+$\mathrm{err}_m<1-1/K$; with $K=10$ a decision stump separates at most one region from the rest, which explains
+the poor performance of default AdaBoost observed in Chapter~\ref{ch:results}. AdaBoost is equivalent to forward
+stagewise additive modelling with the exponential loss.
+\subsection{Gradient boosting}
+\citet{friedman2001} views boosting as gradient descent in function space. Starting from a constant $F_0$, at
+stage $m$ compute pseudo-residuals $r_{im}=-\big[\partial L(y_i,F(\x_i))/\partial F(\x_i)\big]_{F=F_{m-1}}$, fit a
+regression tree $h_m$ to $\{(\x_i,r_{im})\}$, and update $F_m=F_{m-1}+\nu h_m$ with learning rate $\nu$
+(shrinkage). For squared loss the pseudo-residuals are the ordinary residuals $y_i-F_{m-1}(\x_i)$; for $K$-class
+cross-entropy they are $t_{ik}-p_{ik}$ and $K$ trees are grown per stage. The histogram-based implementation we
+use bins each feature into at most 255 bins so split finding costs $O(\text{bins})$ per feature \citep{ke2017}.
+\subsection{XGBoost}
+XGBoost \citep{chen2016} minimises at stage $t$ the regularised objective
+$\sum_iL(y_i,\hat y_i^{(t-1)}+f_t(\x_i))+\Omega(f_t)$, $\Omega(f)=\gamma T+\frac\lambda2\sum_{j=1}^Tw_j^2$, where
+$T$ is the number of leaves and $w_j$ the leaf values. A second-order Taylor expansion with
+$g_i=\partial_{\hat y}L$, $h_i=\partial^2_{\hat y}L$ gives, for a fixed tree structure with leaf sets $I_j$,
+\begin{equation}
+w_j^*=-\frac{\sum_{i\in I_j}g_i}{\sum_{i\in I_j}h_i+\lambda},\qquad
+\text{obj}^*=-\frac12\sum_{j=1}^T\frac{(\sum_{I_j}g_i)^2}{\sum_{I_j}h_i+\lambda}+\gamma T,
+\end{equation}
+and the gain of a split is
+$\frac12\Big[\frac{G_L^2}{H_L+\lambda}+\frac{G_R^2}{H_R+\lambda}-\frac{(G_L+G_R)^2}{H_L+H_R+\lambda}\Big]-\gamma$.
+Row and column sub-sampling add randomisation as in random forests.
+
+\section{Neural networks}
+\subsection{Multilayer perceptron}
+An MLP with $L$ layers computes $\bm a^{(0)}=\x$, $\bm z^{(l)}=W^{(l)}\bm a^{(l-1)}+\bm b^{(l)}$,
+$\bm a^{(l)}=g(\bm z^{(l)})$, with ReLU $g(z)=\max(0,z)$ \citep{nair2010} in hidden layers and softmax (classification) or
+identity (regression) at the output. Weights are initialised with the Glorot uniform scheme \citep{glorot2010}.
+\subsection{Gradient descent and Adam}
+Parameters $\bm\theta$ are updated by mini-batch stochastic gradient descent,
+$\bm\theta\leftarrow\bm\theta-\eta\nabla_{\bm\theta}\hat{\mathcal L}_{\mathcal B}(\bm\theta)$, where $\mathcal B$ is a
+random batch (128 images here). For an $L$-smooth convex objective and $\eta\le1/L$, full gradient descent satisfies
+$f(\bm\theta_t)-f^*\le\lVert\bm\theta_0-\bm\theta^*\rVert^2/(2\eta t)$. Adam \citep{kingma2015} keeps exponential moving
+averages of the gradient and its square,
+$\bm m_t=\beta_1\bm m_{t-1}+(1-\beta_1)\bm g_t$, $\bm v_t=\beta_2\bm v_{t-1}+(1-\beta_2)\bm g_t^2$, bias-corrects them,
+$\hat{\bm m}_t=\bm m_t/(1-\beta_1^t)$, $\hat{\bm v}_t=\bm v_t/(1-\beta_2^t)$, and updates
+$\bm\theta_t=\bm\theta_{t-1}-\eta\,\hat{\bm m}_t/(\sqrt{\hat{\bm v}_t}+\epsilon)$ (defaults $\beta_1=0.9$, $\beta_2=0.999$).
+\subsection{Backpropagation}
+Define the error signal $\bm\delta^{(l)}=\partial\mathcal L/\partial\bm z^{(l)}$. For softmax with cross-entropy,
+$\bm\delta^{(L)}=\bm p-\bm t$ (Section 4.3). By the chain rule,
+\begin{equation}
+\bm\delta^{(l)}=\big(W^{(l+1)\top}\bm\delta^{(l+1)}\big)\odot g'(\bm z^{(l)}),\qquad
+\frac{\partial\mathcal L}{\partial W^{(l)}}=\bm\delta^{(l)}\bm a^{(l-1)\top},\qquad
+\frac{\partial\mathcal L}{\partial\bm b^{(l)}}=\bm\delta^{(l)} ,
+\end{equation}
+so all gradients are obtained in one backward pass at the cost of roughly one forward pass
+\citep{rumelhart1986}. For ReLU, $g'(z)=\mathbb 1[z>0]$, which avoids the vanishing gradients of saturating sigmoids.
+\subsection{Regularisation}
+\emph{Dropout} \citep{srivastava2014} sets each hidden unit to zero with probability $p$ during training (scaling the
+rest by $1/(1-p)$), approximately averaging an exponential number of thinned networks. \emph{Early stopping} stops
+training when the validation loss has not improved for a number of epochs (patience) and restores the best
+weights; for linear least squares trained by gradient descent it behaves like $L_2$ regularisation.
+
+\section{Convolution and pooling}
+A convolutional layer \citep{lecun1998} applies $F$ learnable filters $\bm K^{(f)}\in\R^{k\times k\times C}$ to an input
+$\bm X\in\R^{H\times W\times C}$:
+\begin{equation}
+Z^{(f)}_{u,v}=b_f+\sum_{c=1}^C\sum_{a=0}^{k-1}\sum_{b=0}^{k-1}K^{(f)}_{a,b,c}\,X_{u+a,\,v+b,\,c}
+\end{equation}
+(deep-learning libraries implement this cross-correlation and call it convolution). Two properties matter:
+\emph{local connectivity} (each output depends on a $k\times k$ neighbourhood) and \emph{weight sharing} (the same
+filter is used at every position), which makes the layer \emph{translation equivariant}:
+shifting the input shifts the feature map. Parameter count is $k^2CF+F$, independent of the image size; a
+fully-connected layer from $28\times28$ to the same number of outputs would need orders of magnitude more.
+With ``same'' padding and stride 1 the spatial size is preserved. \emph{Max-pooling} with a $2\times2$ window and stride 2
+outputs $\max_{(a,b)\in\{0,1\}^2}Z_{2u+a,2v+b}$, halving each spatial dimension and giving local invariance to
+small translations; its gradient flows only to the arg-max position. The output size of a convolution with
+padding $P$ and stride $S$ is $\lfloor (H+2P-k)/S\rfloor+1$.
+
+\section{Principal component analysis}
+Let $X$ be column-centred and $S=\frac1nX^\top X$. The first principal direction solves
+$\max_{\lVert\w\rVert=1}\w^\top S\w$. With the Lagrangian $\w^\top S\w-\lambda(\w^\top\w-1)$,
+stationarity gives $S\w=\lambda\w$ and the objective value is $\w^\top S\w=\lambda$, so $\w_1$ is the eigenvector of the
+largest eigenvalue. Inductively, the $k$-th direction maximises the variance subject to orthogonality to
+$\w_1,\dots,\w_{k-1}$ and is the $k$-th eigenvector \citep{pearson1901,jolliffe2016}. By the spectral theorem
+$S=V\Lambda V^\top$; equivalently, if $X=U\Sigma V^\top$ then $\lambda_j=\sigma_j^2/n$. The scores
+$Z=XV_k$ are uncorrelated with variances $\lambda_1\ge\dots\ge\lambda_k$, and the reconstruction $\hat X=XV_kV_k^\top$
+is the best rank-$k$ approximation in Frobenius norm (Eckart--Young theorem, \citep{eckart1936}) with error
+$\lVert X-\hat X\rVert_F^2=\sum_{j>k}\sigma_j^2$. The explained-variance ratio is
+$\sum_{j\le k}\lambda_j/\sum_j\lambda_j$. PCA is unsupervised: maximal variance need not coincide with maximal
+class separation, which is why the number of components is tuned by cross-validated accuracy. Inside a
+pipeline the mean and $V_k$ are estimated on training folds only.
+
+\section{Cross-validation and model selection}
+In $k$-fold CV the data are partitioned into $k$ folds; the model is trained on $k-1$ folds and evaluated on the
+remaining one, and the $k$ scores are averaged \citep{stone1974,kohavi1995}:
+$\widehat{\text{CV}}=\frac1k\sum_{j=1}^k\frac1{|F_j|}\sum_{i\in F_j}L(y_i,\hat f^{(-j)}(\x_i))$.
+\emph{Stratified} CV keeps class proportions in each fold. When observations are grouped (here: repeated chemical
+formulas), \emph{GroupKFold} assigns whole groups to folds; otherwise near-duplicates of a test point appear in
+training and the estimate is optimistically biased \citep{roberts2017,kaufman2012}. Hyper-parameters are chosen by
+random search \citep{bergstra2012}: sample configurations from given distributions and keep the best CV score.
+Because the CV maximum is itself optimistically biased \citep{cawley2010}, the final model is evaluated once on an
+untouched test set.
+
+\section{Statistical comparison of models}
+\paragraph{McNemar's test} \citep{mcnemar1947,dietterich1998}. On a common test set let $b$ be the number of points
+that classifier A gets right and B wrong, $c$ the reverse. Under $H_0$ (equal error rates) $b\sim\mathrm{Bin}(b+c,\frac12)$,
+and $\chi^2=(|b-c|-1)^2/(b+c)\approx\chi^2_1$ (with continuity correction).
+\paragraph{Corrected resampled $t$-test} \citep{nadeau2003}. CV fold scores are not independent (training sets
+overlap), so the naive paired $t$-test is anti-conservative. With differences $d_j$ over $k$ folds,
+\begin{equation}
+t=\frac{\bar d}{\sqrt{\big(\frac1k+\frac{n_{\text{test}}}{n_{\text{train}}}\big)\hat\sigma_d^2}}\sim t_{k-1}\ \text{(approximately)}.
+\end{equation}
+\paragraph{Evaluation metrics.} For classification: accuracy; per-class precision $=TP/(TP+FP)$ and
+recall $=TP/(TP+FN)$; $F_1=2PR/(P+R)$; macro averages weight classes equally, weighted averages by support;
+one-vs-rest ROC-AUC $=P(s(\x^+)>s(\x^-))$, the probability that a random positive is ranked above a random negative,
+averaged over classes. For regression: $\mathrm{MAE}=\frac1n\sum|y_i-\hat y_i|$,
+$\mathrm{MSE}=\frac1n\sum(y_i-\hat y_i)^2$, $\mathrm{RMSE}=\sqrt{\mathrm{MSE}}$ (in kelvin), and
+$R^2=1-\sum(y_i-\hat y_i)^2/\sum(y_i-\bar y)^2$.
+
+\section{Explainability: permutation importance and Shapley values}
+The \emph{permutation importance} of feature $j$ is the expected drop in a score $s$ when column $j$ of the
+evaluation data is randomly permuted, breaking its association with $y$ \citep{breiman2001,fisher2019}.
+For a cooperative game $v:2^F\to\R$, the \emph{Shapley value} \citep{shapley1953}
+\begin{equation}
+\phi_j=\sum_{S\subseteq F\setminus\{j\}}\frac{|S|!\,(|F|-|S|-1)!}{|F|!}\big[v(S\cup\{j\})-v(S)\big]
+\end{equation}
+is the unique allocation satisfying efficiency, symmetry, dummy and additivity. SHAP \citep{lundberg2017} takes
+$v(S)=\E[f(\x)\mid\x_S]$, so $f(\x)=\phi_0+\sum_j\phi_j(\x)$ with $\phi_0=\E f(\x)$. Tree-SHAP computes these values
+exactly for tree ensembles in polynomial time \citep{lundberg2020}.
+
+\section{Computational complexity summary}
+\begin{table}[H]\centering\small
+\caption{Training and prediction cost ($n$ samples, $p$ features, $B$ trees/rounds, $d$ tree depth).}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lll}\toprule
+Model & Training & Prediction (one point)\\\midrule
+OLS / Ridge & $O(np^2+p^3)$ & $O(p)$\\
+Lasso / Elastic Net (coordinate descent) & $O(np)$ per sweep & $O(p)$\\
+Logistic regression (L-BFGS) & $O(npK)$ per iteration & $O(pK)$\\
+KNN (brute force) & $O(1)$ & $O(np)$\\
+Decision tree & $O(pn\log n)$ & $O(d)$\\
+Random forest / bagging & $O(B\,p'n\log n)$ & $O(Bd)$\\
+Gradient boosting / XGBoost (hist.) & $O(BKn\,p)$ & $O(BKd)$\\
+Kernel SVM & $O(n^2p)$--$O(n^3)$ & $O(n_{SV}p)$\\
+PCA (full SVD) & $O(np\min(n,p))$ & $O(pk)$\\
+MLP / CNN & $O(E\cdot n\cdot\#\text{params})$ & $O(\#\text{params})$\\\bottomrule
+\end{tabular}\end{adjustbox}\end{table}

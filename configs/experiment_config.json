@@ -1,0 +1,23 @@
+{
+  "seed": 42,
+  "cv_folds": 5,
+  "images": {
+    "official_split": "60000 train / 10000 test (never used for selection)",
+    "pca_components_baseline": 50,
+    "pca_components_search": [35, 50, 80],
+    "tuning_subset": 10000,
+    "train_accuracy_subset": 10000,
+    "random_search_iterations": 6,
+    "deep_learning": {"validation_fraction": 0.1, "max_epochs": 30, "batch_size": 128, "early_stopping_patience": 4,
+                      "optimizer": "Adam(lr=1e-3)", "ann_cv": "5-fold stratified on 60k"}
+  },
+  "superconductivity": {
+    "deduplicate_exact_rows": true,
+    "test_split": "GroupShuffleSplit by chemical formula, 20% of formulas",
+    "cv": "GroupKFold(5, shuffle=True)",
+    "random_search_iterations": 10,
+    "correlation_filter_threshold": 0.95,
+    "pca_variance": 0.95
+  },
+  "source_of_truth": "src/config.py (this file documents the same settings)"
+}

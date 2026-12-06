@@ -1,0 +1,41 @@
+dataset,model,train_size,train_acc,val_acc
+mnist,Logistic Regression,800,0.9722500000000001,0.8624
+mnist,Logistic Regression,2600,0.9373846153846154,0.8890999999999998
+mnist,Logistic Regression,4400,0.9306363636363637,0.898
+mnist,Logistic Regression,6200,0.9257741935483871,0.9023
+mnist,Logistic Regression,8000,0.924025,0.9046000000000001
+mnist,Decision Tree,800,0.8444999999999998,0.6364000000000001
+mnist,Decision Tree,2600,0.8783846153846154,0.722
+mnist,Decision Tree,4400,0.8906363636363637,0.7416
+mnist,Decision Tree,6200,0.8980967741935484,0.7593
+mnist,Decision Tree,8000,0.9054249999999999,0.7749
+mnist,Random Forest,800,1.0,0.8503000000000001
+mnist,Random Forest,2600,1.0,0.8984
+mnist,Random Forest,4400,1.0,0.9090999999999999
+mnist,Random Forest,6200,1.0,0.9167
+mnist,Random Forest,8000,1.0,0.9223000000000001
+mnist,SVM,800,1.0,0.9195
+mnist,SVM,2600,1.0,0.9525
+mnist,SVM,4400,1.0,0.9626999999999999
+mnist,SVM,6200,1.0,0.9667
+mnist,SVM,8000,1.0,0.9689
+fashion_mnist,Logistic Regression,800,0.9035,0.7991
+fashion_mnist,Logistic Regression,2600,0.8688461538461538,0.8173
+fashion_mnist,Logistic Regression,4400,0.8607727272727275,0.8305
+fashion_mnist,Logistic Regression,6200,0.8576129032258064,0.8318999999999999
+fashion_mnist,Logistic Regression,8000,0.8547,0.8321999999999999
+fashion_mnist,Decision Tree,800,0.94525,0.6492000000000001
+fashion_mnist,Decision Tree,2600,0.9056153846153846,0.7044
+fashion_mnist,Decision Tree,4400,0.8847727272727273,0.7236
+fashion_mnist,Decision Tree,6200,0.8745161290322582,0.7428
+fashion_mnist,Decision Tree,8000,0.8632249999999999,0.7489000000000001
+fashion_mnist,Random Forest,800,1.0,0.7833
+fashion_mnist,Random Forest,2600,1.0,0.8158
+fashion_mnist,Random Forest,4400,0.9998636363636363,0.8279
+fashion_mnist,Random Forest,6200,0.9998064516129033,0.8362
+fashion_mnist,Random Forest,8000,1.0,0.8413
+fashion_mnist,SVM,800,0.9470000000000001,0.8098000000000001
+fashion_mnist,SVM,2600,0.9323076923076924,0.8404
+fashion_mnist,SVM,4400,0.9266818181818183,0.8539
+fashion_mnist,SVM,6200,0.925741935483871,0.8613
+fashion_mnist,SVM,8000,0.9242250000000001,0.8641

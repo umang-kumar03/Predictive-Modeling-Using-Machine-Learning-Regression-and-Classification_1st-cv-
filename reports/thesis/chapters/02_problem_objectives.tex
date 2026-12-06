@@ -1,0 +1,35 @@
+\chapter{Problem Statement and Research Objectives}\label{ch:problem}
+\section{Problem statement}
+Given i.i.d.\ samples $(\x_i,y_i)$, we seek predictors $\hat f$ with small expected loss on unseen data and a
+trustworthy estimate of that loss. Concretely:
+\begin{enumerate}
+\item \textbf{Image classification.} For $\x\in[0,1]^{784}$ (a $28\times28$ grey-scale image), predict
+$y\in\{0,\dots,9\}$ (MNIST digits; Fashion-MNIST clothing categories), minimising the misclassification rate.
+\item \textbf{Tabular regression.} For $\x\in\R^{81}$ (statistics of elemental properties of a superconductor's
+chemical formula), predict the critical temperature $T_c$ in kelvin, minimising the squared error.
+\end{enumerate}
+The scientific question is not only \emph{which} model attains the best score, but \emph{why}: how the inductive
+bias of each model family interacts with the structure of each dataset, what preprocessing and tuning contribute,
+whether differences are statistically meaningful, and what they cost computationally.
+
+\section{Research objectives}
+\begin{enumerate}
+\item[\textbf{O1}] Implement a reproducible end-to-end pipeline (data verification, EDA, preprocessing, feature
+engineering, tuning, evaluation) that prevents data leakage at every step.
+\item[\textbf{O2}] Present the mathematical formulation, optimisation and properties of every algorithm used.
+\item[\textbf{O3}] Compare 11 classifiers on MNIST and Fashion-MNIST and 12 regressors on Superconductivity using
+cross-validation and held-out test sets, with uncertainty estimates and statistical tests.
+\item[\textbf{O4}] Quantify the effect of PCA, feature selection and hyper-parameter optimisation, and analyse
+overfitting/underfitting with training--test gaps and learning curves.
+\item[\textbf{O5}] Explain the predictions of the best models and identify their failure modes and limitations.
+\item[\textbf{O6}] Deliver the trained models in an interactive application for demonstration.
+\end{enumerate}
+
+\section{Research questions}
+\begin{enumerate}
+\item[\textbf{RQ1}] How much do deep convolutional models gain over classical models on small grey-scale images, and is the gain larger on the harder dataset?
+\item[\textbf{RQ2}] When does PCA help or hurt, and why does the answer depend on the model family?
+\item[\textbf{RQ3}] How large and how reliable are the gains from hyper-parameter optimisation?
+\item[\textbf{RQ4}] How do linear, kernel, instance-based, tree and ensemble models trade bias against variance on these data?
+\item[\textbf{RQ5}] How optimistic is a random (non-grouped) validation for the superconductivity data?
+\end{enumerate}

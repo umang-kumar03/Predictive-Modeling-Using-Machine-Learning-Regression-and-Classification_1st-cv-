@@ -1,0 +1,37 @@
+\chapter{Experimental Setup}\label{ch:setup}
+\section{Hardware and software}
+All reported experiments were executed in a Linux container with 2 CPU cores, about 8\,GB RAM and no GPU, using
+Python 3.13, NumPy 2.5, pandas 3.0, scikit-learn 1.9.1, XGBoost 3.4.1, Keras 3.16 (JAX 0.12 backend) and SHAP 0.54.
+Exact versions are pinned in \texttt{requirements.txt}. Training times in this thesis refer to this machine and are
+meaningful only relative to each other.
+
+\section{Reproducibility}
+A global seed of 42 is used for every split, subset, estimator and network (\texttt{src/config.py}). The experiment
+scripts append one JSON line per (stage, model) to \texttt{results/raw/*.jsonl}, store the test predictions, and save
+every tuned pipeline in \texttt{models/}. Tables in this thesis are generated from these logs by
+\texttt{scripts/make\_thesis\_tables.py}. The notebooks re-train the fast models live and reproduce the logged numbers.
+
+\section{Disclosed compute-saving measures}
+\begin{enumerate}
+\item The hyper-parameter search for the nine classical image classifiers used a stratified 10,000-image subset of
+the training set (5-fold CV, i.e.\ 8,000/2,000 per fold) and 6 random configurations per model. The selected
+configuration was then refitted on all 60,000 training images; all models are compared on the same full training
+set and the same 10,000 test images.
+\item Training accuracy of image models is reported on a fixed stratified 10,000-image subset of the training set.
+\item ``Gradient Boosting'' uses the histogram-based implementation (Chapter~\ref{ch:mlmethod}).
+\item CNN cross-validation was not run (Chapter~\ref{ch:dlmethod}).
+\end{enumerate}
+No model was skipped and no dataset was reduced for final training or testing.
+
+\section{Commands}
+\begin{verbatim}
+python -m src.download_data                   # download + verify data
+python scripts/run_eda.py                     # EDA figures
+python scripts/run_classification.py          # 9 classical models x 2 datasets
+python scripts/run_regression.py              # 12 regressors
+python scripts/run_deep_learning.py           # ANN + CNN x 2 datasets
+python scripts/build_app_assets.py
+python scripts/run_analysis.py                # tables, tests, figures, SHAP
+pytest -q                                     # unit + app smoke tests
+streamlit run streamlit_app/Home.py
+\end{verbatim}

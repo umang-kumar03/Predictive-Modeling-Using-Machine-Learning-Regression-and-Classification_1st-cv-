@@ -1,0 +1,8 @@
+\begin{table}[H]\centering\small
+\caption{Random vs grouped 5-fold CV (baseline hyper-parameters) and the grouped test RMSE.}\label{tab:leak}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lccccc}\toprule
+Model & CV RMSE random & CV RMSE grouped & CV $R^2$ random & CV $R^2$ grouped & test RMSE (grouped)\\\midrule
+KNN & 11.12$\pm$0.36 & 11.63$\pm$0.26 & 0.895 & 0.885 & 11.52\\
+Random Forest & 9.61$\pm$0.41 & 10.11$\pm$0.52 & 0.922 & 0.913 & 10.06\\
+XGBoost & 9.94$\pm$0.28 & 10.33$\pm$0.59 & 0.916 & 0.909 & 10.41\\
+\bottomrule\end{tabular}\end{adjustbox}\end{table}

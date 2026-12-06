@@ -1,0 +1,46 @@
+\begin{longtable}{p{1.8cm}p{2.6cm}p{6.2cm}ccc}
+\caption{Statistical tests. Difference = acc(A)$-$acc(B) for McNemar, mean CV difference for $t$-tests
+(RMSE in K for regression: positive = worse than best).}\label{tab:stats}\\\toprule
+Data & Test & Comparison & diff. & statistic & $p$\\\midrule\endhead
+MNIST & corrected paired t-test & AdaBoost: tuned\_pca vs baseline\_pca & +0.3103 & 15.46 & 0.0001\\
+MNIST & corrected paired t-test & Bagging: tuned\_pca vs baseline\_pca & +0.0521 & 6.49 & 0.0029\\
+MNIST & corrected paired t-test & Decision Tree: tuned\_pca vs baseline\_pca & -0.0002 & -0.03 & 0.9799\\
+MNIST & corrected paired t-test & Gradient Boosting: tuned\_pca vs baseline\_pca & +0.0004 & 0.17 & 0.8699\\
+MNIST & corrected paired t-test & KNN: tuned\_pca vs baseline\_pca & +0.0009 & 0.58 & 0.5955\\
+MNIST & corrected paired t-test & Logistic Regression: tuned\_pca vs baseline\_pca & +0.0069 & 2.92 & 0.0433\\
+MNIST & corrected paired t-test & Random Forest: tuned\_pca vs baseline\_pca & +0.0000 & 0.00 & 1.0000\\
+MNIST & corrected paired t-test & SVM: tuned\_pca vs baseline\_pca & +0.0041 & 2.75 & 0.0512\\
+MNIST & corrected paired t-test & XGBoost: tuned\_pca vs baseline\_pca & +0.0083 & 3.60 & 0.0228\\
+MNIST & McNemar & CNN [deep] vs SVM [tuned\_pca] & +0.0051 & 21.37 & $<10^{-4}$\\
+MNIST & McNemar & CNN [deep] vs ANN [deep] & +0.0122 & 78.72 & $<10^{-4}$\\
+MNIST & McNemar & ANN [deep] vs SVM [tuned\_pca] & -0.0071 & 34.27 & $<10^{-4}$\\
+MNIST & McNemar & SVM [baseline\_raw] vs SVM [baseline\_pca] & -0.0040 & 22.37 & $<10^{-4}$\\
+MNIST & McNemar & Random Forest [tuned\_pca] vs Decision Tree [tuned\_pca] & +0.1056 & 866.84 & $<10^{-4}$\\
+MNIST & McNemar & Logistic Regression [tuned\_pca] vs SVM [tuned\_pca] & -0.0684 & 657.03 & $<10^{-4}$\\
+Fashion-MNIST & corrected paired t-test & AdaBoost: tuned\_pca vs baseline\_pca & +0.2268 & 15.02 & 0.0001\\
+Fashion-MNIST & corrected paired t-test & Bagging: tuned\_pca vs baseline\_pca & +0.0269 & 4.87 & 0.0082\\
+Fashion-MNIST & corrected paired t-test & Decision Tree: tuned\_pca vs baseline\_pca & +0.0186 & 2.65 & 0.0569\\
+Fashion-MNIST & corrected paired t-test & Gradient Boosting: tuned\_pca vs baseline\_pca & +0.0029 & 1.04 & 0.3558\\
+Fashion-MNIST & corrected paired t-test & KNN: tuned\_pca vs baseline\_pca & -0.0003 & -0.10 & 0.9239\\
+Fashion-MNIST & corrected paired t-test & Logistic Regression: tuned\_pca vs baseline\_pca & +0.0025 & 1.54 & 0.1990\\
+Fashion-MNIST & corrected paired t-test & Random Forest: tuned\_pca vs baseline\_pca & +0.0021 & 1.16 & 0.3111\\
+Fashion-MNIST & corrected paired t-test & SVM: tuned\_pca vs baseline\_pca & +0.0137 & 6.07 & 0.0037\\
+Fashion-MNIST & corrected paired t-test & XGBoost: tuned\_pca vs baseline\_pca & +0.0090 & 3.41 & 0.0271\\
+Fashion-MNIST & McNemar & CNN [deep] vs SVM [tuned\_pca] & +0.0346 & 157.44 & $<10^{-4}$\\
+Fashion-MNIST & McNemar & CNN [deep] vs ANN [deep] & +0.0372 & 187.01 & $<10^{-4}$\\
+Fashion-MNIST & McNemar & ANN [deep] vs SVM [tuned\_pca] & -0.0026 & 1.12 & 0.2908\\
+Fashion-MNIST & McNemar & SVM [baseline\_raw] vs SVM [baseline\_pca] & +0.0079 & 18.72 & $<10^{-4}$\\
+Fashion-MNIST & McNemar & Random Forest [tuned\_pca] vs Decision Tree [tuned\_pca] & +0.0861 & 530.18 & $<10^{-4}$\\
+Fashion-MNIST & McNemar & Logistic Regression [tuned\_pca] vs SVM [tuned\_pca] & -0.0519 & 310.20 & $<10^{-4}$\\
+Supercond. & corrected paired t-test & Linear Regression vs XGBoost (best) & +8.0022 & 21.61 & $<10^{-4}$\\
+Supercond. & corrected paired t-test & Ridge vs XGBoost (best) & +8.0021 & 21.60 & $<10^{-4}$\\
+Supercond. & corrected paired t-test & Lasso vs XGBoost (best) & +8.0058 & 21.46 & $<10^{-4}$\\
+Supercond. & corrected paired t-test & Elastic Net vs XGBoost (best) & +8.0873 & 22.71 & $<10^{-4}$\\
+Supercond. & corrected paired t-test & KNN vs XGBoost (best) & +0.8438 & 4.04 & 0.0156\\
+Supercond. & corrected paired t-test & Decision Tree vs XGBoost (best) & +2.9657 & 16.60 & $<10^{-4}$\\
+Supercond. & corrected paired t-test & Random Forest vs XGBoost (best) & +0.1196 & 1.74 & 0.1575\\
+Supercond. & corrected paired t-test & SVR vs XGBoost (best) & +4.0978 & 7.99 & 0.0013\\
+Supercond. & corrected paired t-test & Bagging vs XGBoost (best) & +0.1418 & 1.99 & 0.1173\\
+Supercond. & corrected paired t-test & Gradient Boosting vs XGBoost (best) & +0.2232 & 4.21 & 0.0136\\
+Supercond. & corrected paired t-test & ANN vs XGBoost (best) & +3.3121 & 4.05 & 0.0155\\
+\bottomrule\end{longtable}

@@ -1,0 +1,13 @@
+\begin{table}[H]\centering\scriptsize
+\caption{Random-search spaces for the classical image classifiers (6 samples per model, 5-fold stratified CV).}\label{tab:search}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{p{2.6cm}p{12.2cm}}\toprule Model & Search space\\\midrule
+Logistic Regression & C: log-uniform[0.001, 10]; PCA n\_components: [35, 50, 80]\\
+KNN & n\_neighbors: [1, 3, 5, 7, 9]; weights: ['uniform', 'distance']; p: [1, 2]; PCA n\_components: [35, 50, 80]\\
+Decision Tree & max\_depth: [10, 15, 20, 30, None]; min\_samples\_leaf: [1, 2, 5, 10]; criterion: ['gini', 'entropy']; PCA n\_components: [35, 50, 80]\\
+Random Forest & n\_estimators: [100, 200, 300]; max\_features: ['sqrt', 0.2, 0.3]; max\_depth: [None, 20, 30]; min\_samples\_leaf: [1, 2]; PCA n\_components: [35, 50, 80]\\
+SVM & C: log-uniform[0.5, 50]; gamma: ['scale', 0.01, 0.02, 0.04]; PCA n\_components: [35, 50, 80]\\
+XGBoost & n\_estimators: [200, 300, 400]; max\_depth: [4, 6, 8]; learning\_rate: [0.05, 0.1, 0.2]; subsample: [0.8, 1.0]; colsample\_bytree: [0.6, 0.8, 1.0]; PCA n\_components: [35, 50, 80]\\
+Bagging & n\_estimators: [10, 30, 50]; max\_samples: [0.5, 0.8, 1.0]; max\_features: [0.5, 0.8, 1.0]; PCA n\_components: [35, 50, 80]\\
+AdaBoost & n\_estimators: [100, 200, 300]; learning\_rate: [0.1, 0.5, 1.0]; estimator: trees of depth {3, 5, 8}; PCA n\_components: [35, 50, 80]\\
+Gradient Boosting & max\_iter: [200, 300]; learning\_rate: [0.05, 0.1, 0.2]; max\_leaf\_nodes: [15, 31, 63]; l2\_regularization: [0.0, 0.1, 1.0]; PCA n\_components: [35, 50, 80]\\
+\bottomrule\end{tabular}\end{adjustbox}\end{table}

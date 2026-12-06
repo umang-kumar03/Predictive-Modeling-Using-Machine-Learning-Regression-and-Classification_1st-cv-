@@ -1,0 +1,26 @@
+# raw data are downloaded and verified by `python -m src.download_data`
+datasets/mnist/
+datasets/fashion_mnist/
+datasets/superconductivity/
+# python / jupyter / os
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+venv/
+.env
+.DS_Store
+*.log
+# LaTeX build files
+reports/thesis/*.aux
+reports/thesis/*.log
+reports/thesis/*.out
+reports/thesis/*.toc
+reports/thesis/*.lof
+reports/thesis/*.lot
+reports/thesis/*.bbl
+reports/thesis/*.blg
+reports/thesis/*.fls
+reports/thesis/*.fdb_latexmk
+reports/thesis/*.synctex.gz

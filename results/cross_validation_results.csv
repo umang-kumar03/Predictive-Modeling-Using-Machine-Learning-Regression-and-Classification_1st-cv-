@@ -1,0 +1,551 @@
+dataset,stage,model,fold,metric,score
+fashion_mnist,baseline_pca,AdaBoost,1,accuracy,0.55
+fashion_mnist,baseline_pca,AdaBoost,2,accuracy,0.619
+fashion_mnist,baseline_pca,AdaBoost,3,accuracy,0.5905
+fashion_mnist,baseline_pca,AdaBoost,4,accuracy,0.5695
+fashion_mnist,baseline_pca,AdaBoost,5,accuracy,0.5845
+fashion_mnist,baseline_pca,Bagging,1,accuracy,0.807
+fashion_mnist,baseline_pca,Bagging,2,accuracy,0.811
+fashion_mnist,baseline_pca,Bagging,3,accuracy,0.797
+fashion_mnist,baseline_pca,Bagging,4,accuracy,0.7955
+fashion_mnist,baseline_pca,Bagging,5,accuracy,0.795
+fashion_mnist,baseline_pca,Decision Tree,1,accuracy,0.7315
+fashion_mnist,baseline_pca,Decision Tree,2,accuracy,0.74
+fashion_mnist,baseline_pca,Decision Tree,3,accuracy,0.733
+fashion_mnist,baseline_pca,Decision Tree,4,accuracy,0.726
+fashion_mnist,baseline_pca,Decision Tree,5,accuracy,0.721
+fashion_mnist,baseline_pca,Gradient Boosting,1,accuracy,0.841
+fashion_mnist,baseline_pca,Gradient Boosting,2,accuracy,0.8535
+fashion_mnist,baseline_pca,Gradient Boosting,3,accuracy,0.8445
+fashion_mnist,baseline_pca,Gradient Boosting,4,accuracy,0.8455
+fashion_mnist,baseline_pca,Gradient Boosting,5,accuracy,0.8425
+fashion_mnist,baseline_pca,KNN,1,accuracy,0.8185
+fashion_mnist,baseline_pca,KNN,2,accuracy,0.829
+fashion_mnist,baseline_pca,KNN,3,accuracy,0.828
+fashion_mnist,baseline_pca,KNN,4,accuracy,0.8315
+fashion_mnist,baseline_pca,KNN,5,accuracy,0.8155
+fashion_mnist,baseline_pca,Logistic Regression,1,accuracy,0.826
+fashion_mnist,baseline_pca,Logistic Regression,2,accuracy,0.836
+fashion_mnist,baseline_pca,Logistic Regression,3,accuracy,0.8265
+fashion_mnist,baseline_pca,Logistic Regression,4,accuracy,0.824
+fashion_mnist,baseline_pca,Logistic Regression,5,accuracy,0.8355
+fashion_mnist,baseline_pca,Random Forest,1,accuracy,0.835
+fashion_mnist,baseline_pca,Random Forest,2,accuracy,0.849
+fashion_mnist,baseline_pca,Random Forest,3,accuracy,0.834
+fashion_mnist,baseline_pca,Random Forest,4,accuracy,0.842
+fashion_mnist,baseline_pca,Random Forest,5,accuracy,0.839
+fashion_mnist,baseline_pca,SVM,1,accuracy,0.843
+fashion_mnist,baseline_pca,SVM,2,accuracy,0.8545
+fashion_mnist,baseline_pca,SVM,3,accuracy,0.8515
+fashion_mnist,baseline_pca,SVM,4,accuracy,0.8565
+fashion_mnist,baseline_pca,SVM,5,accuracy,0.846
+fashion_mnist,baseline_pca,XGBoost,1,accuracy,0.845
+fashion_mnist,baseline_pca,XGBoost,2,accuracy,0.855
+fashion_mnist,baseline_pca,XGBoost,3,accuracy,0.845
+fashion_mnist,baseline_pca,XGBoost,4,accuracy,0.8445
+fashion_mnist,baseline_pca,XGBoost,5,accuracy,0.847
+fashion_mnist,tuned_pca,AdaBoost,1,accuracy,0.807
+fashion_mnist,tuned_pca,AdaBoost,2,accuracy,0.8145
+fashion_mnist,tuned_pca,AdaBoost,3,accuracy,0.8145
+fashion_mnist,tuned_pca,AdaBoost,4,accuracy,0.806
+fashion_mnist,tuned_pca,AdaBoost,5,accuracy,0.8055
+fashion_mnist,tuned_pca,Bagging,1,accuracy,0.8205
+fashion_mnist,tuned_pca,Bagging,2,accuracy,0.8415
+fashion_mnist,tuned_pca,Bagging,3,accuracy,0.823
+fashion_mnist,tuned_pca,Bagging,4,accuracy,0.831
+fashion_mnist,tuned_pca,Bagging,5,accuracy,0.824
+fashion_mnist,tuned_pca,Decision Tree,1,accuracy,0.747
+fashion_mnist,tuned_pca,Decision Tree,2,accuracy,0.748
+fashion_mnist,tuned_pca,Decision Tree,3,accuracy,0.7465
+fashion_mnist,tuned_pca,Decision Tree,4,accuracy,0.7615
+fashion_mnist,tuned_pca,Decision Tree,5,accuracy,0.7415
+fashion_mnist,tuned_pca,Gradient Boosting,1,accuracy,0.846
+fashion_mnist,tuned_pca,Gradient Boosting,2,accuracy,0.862
+fashion_mnist,tuned_pca,Gradient Boosting,3,accuracy,0.842
+fashion_mnist,tuned_pca,Gradient Boosting,4,accuracy,0.8465
+fashion_mnist,tuned_pca,Gradient Boosting,5,accuracy,0.845
+fashion_mnist,tuned_pca,KNN,1,accuracy,0.8195
+fashion_mnist,tuned_pca,KNN,2,accuracy,0.8315
+fashion_mnist,tuned_pca,KNN,3,accuracy,0.8285
+fashion_mnist,tuned_pca,KNN,4,accuracy,0.8235
+fashion_mnist,tuned_pca,KNN,5,accuracy,0.818
+fashion_mnist,tuned_pca,Logistic Regression,1,accuracy,0.826
+fashion_mnist,tuned_pca,Logistic Regression,2,accuracy,0.838
+fashion_mnist,tuned_pca,Logistic Regression,3,accuracy,0.833
+fashion_mnist,tuned_pca,Logistic Regression,4,accuracy,0.8255
+fashion_mnist,tuned_pca,Logistic Regression,5,accuracy,0.838
+fashion_mnist,tuned_pca,Random Forest,1,accuracy,0.8405
+fashion_mnist,tuned_pca,Random Forest,2,accuracy,0.852
+fashion_mnist,tuned_pca,Random Forest,3,accuracy,0.836
+fashion_mnist,tuned_pca,Random Forest,4,accuracy,0.844
+fashion_mnist,tuned_pca,Random Forest,5,accuracy,0.837
+fashion_mnist,tuned_pca,SVM,1,accuracy,0.8595
+fashion_mnist,tuned_pca,SVM,2,accuracy,0.87
+fashion_mnist,tuned_pca,SVM,3,accuracy,0.8595
+fashion_mnist,tuned_pca,SVM,4,accuracy,0.87
+fashion_mnist,tuned_pca,SVM,5,accuracy,0.861
+fashion_mnist,tuned_pca,XGBoost,1,accuracy,0.8545
+fashion_mnist,tuned_pca,XGBoost,2,accuracy,0.8655
+fashion_mnist,tuned_pca,XGBoost,3,accuracy,0.8495
+fashion_mnist,tuned_pca,XGBoost,4,accuracy,0.859
+fashion_mnist,tuned_pca,XGBoost,5,accuracy,0.853
+fashion_mnist,deep,ANN,1,accuracy,0.89475
+fashion_mnist,deep,ANN,2,accuracy,0.88725
+fashion_mnist,deep,ANN,3,accuracy,0.89175
+fashion_mnist,deep,ANN,4,accuracy,0.8915
+fashion_mnist,deep,ANN,5,accuracy,0.89375
+mnist,baseline_pca,AdaBoost,1,accuracy,0.583
+mnist,baseline_pca,AdaBoost,2,accuracy,0.5825
+mnist,baseline_pca,AdaBoost,3,accuracy,0.616
+mnist,baseline_pca,AdaBoost,4,accuracy,0.536
+mnist,baseline_pca,AdaBoost,5,accuracy,0.5755
+mnist,baseline_pca,Bagging,1,accuracy,0.8435
+mnist,baseline_pca,Bagging,2,accuracy,0.8465
+mnist,baseline_pca,Bagging,3,accuracy,0.845
+mnist,baseline_pca,Bagging,4,accuracy,0.8505
+mnist,baseline_pca,Bagging,5,accuracy,0.869
+mnist,baseline_pca,Decision Tree,1,accuracy,0.769
+mnist,baseline_pca,Decision Tree,2,accuracy,0.762
+mnist,baseline_pca,Decision Tree,3,accuracy,0.778
+mnist,baseline_pca,Decision Tree,4,accuracy,0.7735
+mnist,baseline_pca,Decision Tree,5,accuracy,0.793
+mnist,baseline_pca,Gradient Boosting,1,accuracy,0.9345
+mnist,baseline_pca,Gradient Boosting,2,accuracy,0.933
+mnist,baseline_pca,Gradient Boosting,3,accuracy,0.9315
+mnist,baseline_pca,Gradient Boosting,4,accuracy,0.932
+mnist,baseline_pca,Gradient Boosting,5,accuracy,0.926
+mnist,baseline_pca,KNN,1,accuracy,0.9565
+mnist,baseline_pca,KNN,2,accuracy,0.9545
+mnist,baseline_pca,KNN,3,accuracy,0.953
+mnist,baseline_pca,KNN,4,accuracy,0.9455
+mnist,baseline_pca,KNN,5,accuracy,0.951
+mnist,baseline_pca,Logistic Regression,1,accuracy,0.9055
+mnist,baseline_pca,Logistic Regression,2,accuracy,0.8935
+mnist,baseline_pca,Logistic Regression,3,accuracy,0.8975
+mnist,baseline_pca,Logistic Regression,4,accuracy,0.8955
+mnist,baseline_pca,Logistic Regression,5,accuracy,0.8965
+mnist,baseline_pca,Random Forest,1,accuracy,0.925
+mnist,baseline_pca,Random Forest,2,accuracy,0.9305
+mnist,baseline_pca,Random Forest,3,accuracy,0.9255
+mnist,baseline_pca,Random Forest,4,accuracy,0.9195
+mnist,baseline_pca,Random Forest,5,accuracy,0.925
+mnist,baseline_pca,SVM,1,accuracy,0.971
+mnist,baseline_pca,SVM,2,accuracy,0.9625
+mnist,baseline_pca,SVM,3,accuracy,0.964
+mnist,baseline_pca,SVM,4,accuracy,0.9635
+mnist,baseline_pca,SVM,5,accuracy,0.963
+mnist,baseline_pca,XGBoost,1,accuracy,0.934
+mnist,baseline_pca,XGBoost,2,accuracy,0.933
+mnist,baseline_pca,XGBoost,3,accuracy,0.9345
+mnist,baseline_pca,XGBoost,4,accuracy,0.923
+mnist,baseline_pca,XGBoost,5,accuracy,0.928
+mnist,tuned_pca,AdaBoost,1,accuracy,0.8985
+mnist,tuned_pca,AdaBoost,2,accuracy,0.883
+mnist,tuned_pca,AdaBoost,3,accuracy,0.8875
+mnist,tuned_pca,AdaBoost,4,accuracy,0.8905
+mnist,tuned_pca,AdaBoost,5,accuracy,0.885
+mnist,tuned_pca,Bagging,1,accuracy,0.9045
+mnist,tuned_pca,Bagging,2,accuracy,0.905
+mnist,tuned_pca,Bagging,3,accuracy,0.9025
+mnist,tuned_pca,Bagging,4,accuracy,0.9025
+mnist,tuned_pca,Bagging,5,accuracy,0.9005
+mnist,tuned_pca,Decision Tree,1,accuracy,0.7805
+mnist,tuned_pca,Decision Tree,2,accuracy,0.768
+mnist,tuned_pca,Decision Tree,3,accuracy,0.773
+mnist,tuned_pca,Decision Tree,4,accuracy,0.777
+mnist,tuned_pca,Decision Tree,5,accuracy,0.776
+mnist,tuned_pca,Gradient Boosting,1,accuracy,0.9395
+mnist,tuned_pca,Gradient Boosting,2,accuracy,0.93
+mnist,tuned_pca,Gradient Boosting,3,accuracy,0.933
+mnist,tuned_pca,Gradient Boosting,4,accuracy,0.929
+mnist,tuned_pca,Gradient Boosting,5,accuracy,0.9275
+mnist,tuned_pca,KNN,1,accuracy,0.957
+mnist,tuned_pca,KNN,2,accuracy,0.9525
+mnist,tuned_pca,KNN,3,accuracy,0.9575
+mnist,tuned_pca,KNN,4,accuracy,0.9465
+mnist,tuned_pca,KNN,5,accuracy,0.9515
+mnist,tuned_pca,Logistic Regression,1,accuracy,0.915
+mnist,tuned_pca,Logistic Regression,2,accuracy,0.8995
+mnist,tuned_pca,Logistic Regression,3,accuracy,0.9045
+mnist,tuned_pca,Logistic Regression,4,accuracy,0.897
+mnist,tuned_pca,Logistic Regression,5,accuracy,0.907
+mnist,tuned_pca,Random Forest,1,accuracy,0.925
+mnist,tuned_pca,Random Forest,2,accuracy,0.9305
+mnist,tuned_pca,Random Forest,3,accuracy,0.9255
+mnist,tuned_pca,Random Forest,4,accuracy,0.9195
+mnist,tuned_pca,Random Forest,5,accuracy,0.925
+mnist,tuned_pca,SVM,1,accuracy,0.9715
+mnist,tuned_pca,SVM,2,accuracy,0.967
+mnist,tuned_pca,SVM,3,accuracy,0.968
+mnist,tuned_pca,SVM,4,accuracy,0.97
+mnist,tuned_pca,SVM,5,accuracy,0.968
+mnist,tuned_pca,XGBoost,1,accuracy,0.9425
+mnist,tuned_pca,XGBoost,2,accuracy,0.938
+mnist,tuned_pca,XGBoost,3,accuracy,0.942
+mnist,tuned_pca,XGBoost,4,accuracy,0.937
+mnist,tuned_pca,XGBoost,5,accuracy,0.9345
+mnist,deep,ANN,1,accuracy,0.97925
+mnist,deep,ANN,2,accuracy,0.9768333333333333
+mnist,deep,ANN,3,accuracy,0.9806666666666667
+mnist,deep,ANN,4,accuracy,0.9779166666666667
+mnist,deep,ANN,5,accuracy,0.97875
+superconductivity,baseline,Linear Regression,1,RMSE,18.331233579437665
+superconductivity,baseline,Linear Regression,2,RMSE,18.787326736116704
+superconductivity,baseline,Linear Regression,3,RMSE,18.640035715873815
+superconductivity,baseline,Linear Regression,4,RMSE,18.709515533073127
+superconductivity,baseline,Linear Regression,5,RMSE,18.82951395083858
+superconductivity,baseline,Linear Regression,1,R2,0.7177888698709911
+superconductivity,baseline,Linear Regression,2,R2,0.7202431748791415
+superconductivity,baseline,Linear Regression,3,R2,0.7062345684706306
+superconductivity,baseline,Linear Regression,4,R2,0.6840962970578119
+superconductivity,baseline,Linear Regression,5,R2,0.6925666696698445
+superconductivity,baseline,Ridge,1,RMSE,17.552371740250102
+superconductivity,baseline,Ridge,2,RMSE,17.751459989541846
+superconductivity,baseline,Ridge,3,RMSE,17.746390739268474
+superconductivity,baseline,Ridge,4,RMSE,17.96842057107772
+superconductivity,baseline,Ridge,5,RMSE,17.96073137370101
+superconductivity,baseline,Ridge,1,R2,0.7412607161591915
+superconductivity,baseline,Ridge,2,R2,0.7502423095694231
+superconductivity,baseline,Ridge,3,R2,0.733726903818471
+superconductivity,baseline,Ridge,4,R2,0.7086269090531276
+superconductivity,baseline,Ridge,5,R2,0.7202817739513339
+superconductivity,baseline,Lasso,1,RMSE,20.248857829675746
+superconductivity,baseline,Lasso,2,RMSE,20.94537795699741
+superconductivity,baseline,Lasso,3,RMSE,20.277456863387023
+superconductivity,baseline,Lasso,4,RMSE,19.586112173793417
+superconductivity,baseline,Lasso,5,RMSE,20.77045824368453
+superconductivity,baseline,Lasso,1,R2,0.6556565569641751
+superconductivity,baseline,Lasso,2,R2,0.6522820448252787
+superconductivity,baseline,Lasso,3,R2,0.6523564457172166
+superconductivity,baseline,Lasso,4,R2,0.6538007619925227
+superconductivity,baseline,Lasso,5,R2,0.6259196578470385
+superconductivity,baseline,Elastic Net,1,RMSE,21.081403097776384
+superconductivity,baseline,Elastic Net,2,RMSE,21.587449973624416
+superconductivity,baseline,Elastic Net,3,RMSE,20.985301284239007
+superconductivity,baseline,Elastic Net,4,RMSE,20.318155010200247
+superconductivity,baseline,Elastic Net,5,RMSE,21.332738726184754
+superconductivity,baseline,Elastic Net,1,R2,0.6267586253380315
+superconductivity,baseline,Elastic Net,2,R2,0.6306369887377057
+superconductivity,baseline,Elastic Net,3,R2,0.6276617728828442
+superconductivity,baseline,Elastic Net,4,R2,0.6274383302987794
+superconductivity,baseline,Elastic Net,5,R2,0.6053919332249471
+superconductivity,baseline,KNN,1,RMSE,11.635832917159894
+superconductivity,baseline,KNN,2,RMSE,12.074997497881252
+superconductivity,baseline,KNN,3,RMSE,11.47847259783848
+superconductivity,baseline,KNN,4,RMSE,11.423342488266144
+superconductivity,baseline,KNN,5,RMSE,11.552512848792256
+superconductivity,baseline,KNN,1,R2,0.8862933909607064
+superconductivity,baseline,KNN,2,R2,0.8844354020445236
+superconductivity,baseline,KNN,3,R2,0.8886025081531806
+superconductivity,baseline,KNN,4,R2,0.8822350564523448
+superconductivity,baseline,KNN,5,R2,0.884275409997428
+superconductivity,baseline,Decision Tree,1,RMSE,12.289068629834787
+superconductivity,baseline,Decision Tree,2,RMSE,13.81680545850633
+superconductivity,baseline,Decision Tree,3,RMSE,12.905455417017759
+superconductivity,baseline,Decision Tree,4,RMSE,12.74296206311054
+superconductivity,baseline,Decision Tree,5,RMSE,13.679695331278193
+superconductivity,baseline,Decision Tree,1,R2,0.8731680427356305
+superconductivity,baseline,Decision Tree,2,R2,0.8486905685636044
+superconductivity,baseline,Decision Tree,3,R2,0.8591833920037328
+superconductivity,baseline,Decision Tree,4,R2,0.8534551998225844
+superconductivity,baseline,Decision Tree,5,R2,0.8377347286020543
+superconductivity,baseline,Random Forest,1,RMSE,9.646438034429762
+superconductivity,baseline,Random Forest,2,RMSE,10.684964311093866
+superconductivity,baseline,Random Forest,3,RMSE,10.023084004227668
+superconductivity,baseline,Random Forest,4,RMSE,9.59443903325438
+superconductivity,baseline,Random Forest,5,RMSE,10.616343928334446
+superconductivity,baseline,Random Forest,1,R2,0.9218507682411332
+superconductivity,baseline,Random Forest,2,R2,0.909510775621978
+superconductivity,baseline,Random Forest,3,R2,0.9150604512272338
+superconductivity,baseline,Random Forest,4,R2,0.9169252950023136
+superconductivity,baseline,Random Forest,5,R2,0.9022711722539776
+superconductivity,baseline,SVR,1,RMSE,16.40425394928893
+superconductivity,baseline,SVR,2,RMSE,16.517000188541697
+superconductivity,baseline,SVR,3,RMSE,16.994314619336745
+superconductivity,baseline,SVR,4,RMSE,16.523922451007966
+superconductivity,baseline,SVR,5,RMSE,16.832543650014088
+superconductivity,baseline,SVR,1,R2,0.7740024541920454
+superconductivity,baseline,SVR,2,R2,0.7837714373733404
+superconductivity,baseline,SVR,3,R2,0.7558175103414004
+superconductivity,baseline,SVR,4,R2,0.7535913615986987
+superconductivity,baseline,SVR,5,R2,0.7543186278137048
+superconductivity,baseline,XGBoost,1,RMSE,10.06298328804925
+superconductivity,baseline,XGBoost,2,RMSE,11.06912719930218
+superconductivity,baseline,XGBoost,3,RMSE,10.07900323836904
+superconductivity,baseline,XGBoost,4,RMSE,9.623798523234067
+superconductivity,baseline,XGBoost,5,RMSE,10.800703204333525
+superconductivity,baseline,XGBoost,1,R2,0.9149558865443136
+superconductivity,baseline,XGBoost,2,R2,0.9028869777269756
+superconductivity,baseline,XGBoost,3,R2,0.9141100443344725
+superconductivity,baseline,XGBoost,4,R2,0.9164160911307282
+superconductivity,baseline,XGBoost,5,R2,0.8988474595309738
+superconductivity,baseline,Bagging,1,RMSE,10.203739224665192
+superconductivity,baseline,Bagging,2,RMSE,11.254860074488091
+superconductivity,baseline,Bagging,3,RMSE,11.011198023948833
+superconductivity,baseline,Bagging,4,RMSE,10.096799868301211
+superconductivity,baseline,Bagging,5,RMSE,11.17838215360255
+superconductivity,baseline,Bagging,1,R2,0.9125601392982875
+superconductivity,baseline,Bagging,2,R2,0.8996006470420371
+superconductivity,baseline,Bagging,3,R2,0.8974876108958219
+superconductivity,baseline,Bagging,4,R2,0.9079980295727554
+superconductivity,baseline,Bagging,5,R2,0.891649570859565
+superconductivity,baseline,Gradient Boosting,1,RMSE,10.520777703822747
+superconductivity,baseline,Gradient Boosting,2,RMSE,11.098807109132979
+superconductivity,baseline,Gradient Boosting,3,RMSE,10.566333332462696
+superconductivity,baseline,Gradient Boosting,4,RMSE,10.224762488928182
+superconductivity,baseline,Gradient Boosting,5,RMSE,11.046136330485686
+superconductivity,baseline,Gradient Boosting,1,R2,0.9070420700333596
+superconductivity,baseline,Gradient Boosting,2,R2,0.9023654966942943
+superconductivity,baseline,Gradient Boosting,3,R2,0.9056035149285496
+superconductivity,baseline,Gradient Boosting,4,R2,0.9056512632210466
+superconductivity,baseline,Gradient Boosting,5,R2,0.8941980850419818
+superconductivity,tuned,Linear Regression,1,RMSE,17.553845882469105
+superconductivity,tuned,Linear Regression,2,RMSE,17.729020147460492
+superconductivity,tuned,Linear Regression,3,RMSE,17.729152231136684
+superconductivity,tuned,Linear Regression,4,RMSE,17.95653021254938
+superconductivity,tuned,Linear Regression,5,RMSE,17.967907356629834
+superconductivity,tuned,Linear Regression,1,R2,0.7412172537115573
+superconductivity,tuned,Linear Regression,2,R2,0.7508733540876038
+superconductivity,tuned,Linear Regression,3,R2,0.734243957861553
+superconductivity,tuned,Linear Regression,4,R2,0.7090124058418005
+superconductivity,tuned,Linear Regression,5,R2,0.7200582135450739
+superconductivity,tuned,Ridge,1,RMSE,17.55148436074564
+superconductivity,tuned,Ridge,2,RMSE,17.73382797509163
+superconductivity,tuned,Ridge,3,RMSE,17.73183806165758
+superconductivity,tuned,Ridge,4,RMSE,17.958745766964483
+superconductivity,tuned,Ridge,5,RMSE,17.95980079132443
+superconductivity,tuned,Ridge,1,R2,0.7412868771973735
+superconductivity,tuned,Ridge,2,R2,0.7507382174169542
+superconductivity,tuned,Ridge,3,R2,0.7341634317601861
+superconductivity,tuned,Ridge,4,R2,0.7089405947943194
+superconductivity,tuned,Ridge,5,R2,0.7203107587518738
+superconductivity,tuned,Lasso,1,RMSE,17.553207232823134
+superconductivity,tuned,Lasso,2,RMSE,17.73846636367312
+superconductivity,tuned,Lasso,3,RMSE,17.73166061310764
+superconductivity,tuned,Lasso,4,RMSE,17.97236946665348
+superconductivity,tuned,Lasso,5,RMSE,17.95859839134112
+superconductivity,tuned,Lasso,1,R2,0.7412360836026167
+superconductivity,tuned,Lasso,2,R2,0.7506078085498179
+superconductivity,tuned,Lasso,3,R2,0.7341687523679377
+superconductivity,tuned,Lasso,4,R2,0.7084988256371926
+superconductivity,tuned,Lasso,5,R2,0.7203482076173049
+superconductivity,tuned,Elastic Net,1,RMSE,17.594563242023302
+superconductivity,tuned,Elastic Net,2,RMSE,17.85289423867607
+superconductivity,tuned,Elastic Net,3,RMSE,17.852122494325744
+superconductivity,tuned,Elastic Net,4,RMSE,18.00814589279995
+superconductivity,tuned,Elastic Net,5,RMSE,18.053881844975642
+superconductivity,tuned,Elastic Net,1,R2,0.7400153324015538
+superconductivity,tuned,Elastic Net,2,R2,0.7473798560339516
+superconductivity,tuned,Elastic Net,3,R2,0.7305445789665381
+superconductivity,tuned,Elastic Net,4,R2,0.7073371256963839
+superconductivity,tuned,Elastic Net,5,R2,0.7173728220402209
+superconductivity,tuned,KNN,1,RMSE,10.401926388992768
+superconductivity,tuned,KNN,2,RMSE,11.350951587472863
+superconductivity,tuned,KNN,3,RMSE,10.544093596150892
+superconductivity,tuned,KNN,4,RMSE,10.305187020657153
+superconductivity,tuned,KNN,5,RMSE,10.542144934164373
+superconductivity,tuned,KNN,1,R2,0.9091304646202127
+superconductivity,tuned,KNN,2,R2,0.8978789535002742
+superconductivity,tuned,KNN,3,R2,0.906000463148856
+superconductivity,tuned,KNN,4,R2,0.9041611953350075
+superconductivity,tuned,KNN,5,R2,0.9036324771160575
+superconductivity,tuned,Decision Tree,1,RMSE,12.129909726285474
+superconductivity,tuned,Decision Tree,2,RMSE,13.327669390250216
+superconductivity,tuned,Decision Tree,3,RMSE,12.902376667935664
+superconductivity,tuned,Decision Tree,4,RMSE,12.187203949386518
+superconductivity,tuned,Decision Tree,5,RMSE,13.206674274918353
+superconductivity,tuned,Decision Tree,1,R2,0.876432035473821
+superconductivity,tuned,Decision Tree,2,R2,0.8592141083217735
+superconductivity,tuned,Decision Tree,3,R2,0.8592505709254641
+superconductivity,tuned,Decision Tree,4,R2,0.8659589594174695
+superconductivity,tuned,Decision Tree,5,R2,0.8487624394096083
+superconductivity,tuned,Random Forest,1,RMSE,9.538937896811799
+superconductivity,tuned,Random Forest,2,RMSE,10.466589295128756
+superconductivity,tuned,Random Forest,3,RMSE,9.823391937333817
+superconductivity,tuned,Random Forest,4,RMSE,9.32776001292924
+superconductivity,tuned,Random Forest,5,RMSE,10.366375931855591
+superconductivity,tuned,Random Forest,1,R2,0.9235828567840021
+superconductivity,tuned,Random Forest,2,R2,0.913171743648496
+superconductivity,tuned,Random Forest,3,R2,0.9184112737293875
+superconductivity,tuned,Random Forest,4,R2,0.9214792642160958
+superconductivity,tuned,Random Forest,5,R2,0.906819156190506
+superconductivity,tuned,SVR,1,RMSE,13.55938997385427
+superconductivity,tuned,SVR,2,RMSE,13.73234543876166
+superconductivity,tuned,SVR,3,RMSE,14.485478392877752
+superconductivity,tuned,SVR,4,RMSE,14.015879857169354
+superconductivity,tuned,SVR,5,RMSE,13.621090070060168
+superconductivity,tuned,SVR,1,R2,0.8455915518786722
+superconductivity,tuned,SVR,2,R2,0.8505347774499074
+superconductivity,tuned,SVR,3,R2,0.8225921248103302
+superconductivity,tuned,SVR,4,R2,0.822715664075867
+superconductivity,tuned,SVR,5,R2,0.8391220736158294
+superconductivity,tuned,XGBoost,1,RMSE,9.557111218033832
+superconductivity,tuned,XGBoost,2,RMSE,10.419312290365186
+superconductivity,tuned,XGBoost,3,RMSE,9.591489964956518
+superconductivity,tuned,XGBoost,4,RMSE,9.142721933582616
+superconductivity,tuned,XGBoost,5,RMSE,10.214618634000448
+superconductivity,tuned,XGBoost,1,R2,0.9232914037495463
+superconductivity,tuned,XGBoost,2,R2,0.9139543689699131
+superconductivity,tuned,XGBoost,3,R2,0.9222179540300027
+superconductivity,tuned,XGBoost,4,R2,0.9245636519841968
+superconductivity,tuned,XGBoost,5,R2,0.9095274057014607
+superconductivity,tuned,Bagging,1,RMSE,9.55127599343665
+superconductivity,tuned,Bagging,2,RMSE,10.529143010358524
+superconductivity,tuned,Bagging,3,RMSE,9.866946082303537
+superconductivity,tuned,Bagging,4,RMSE,9.34836444819288
+superconductivity,tuned,Bagging,5,RMSE,10.33855304469996
+superconductivity,tuned,Bagging,1,R2,0.9233850461127407
+superconductivity,tuned,Bagging,2,R2,0.9121307817121277
+superconductivity,tuned,Bagging,3,R2,0.9176861871396355
+superconductivity,tuned,Bagging,4,R2,0.9211319863471125
+superconductivity,tuned,Bagging,5,R2,0.907318671346428
+superconductivity,tuned,Gradient Boosting,1,RMSE,9.736481084178518
+superconductivity,tuned,Gradient Boosting,2,RMSE,10.524288495204893
+superconductivity,tuned,Gradient Boosting,3,RMSE,9.872163584019715
+superconductivity,tuned,Gradient Boosting,4,RMSE,9.431724783854808
+superconductivity,tuned,Gradient Boosting,5,RMSE,10.476528950077943
+superconductivity,tuned,Gradient Boosting,1,R2,0.9203850174578923
+superconductivity,tuned,Gradient Boosting,2,R2,0.9122117881372277
+superconductivity,tuned,Gradient Boosting,3,R2,0.9175991113604094
+superconductivity,tuned,Gradient Boosting,4,R2,0.9197191666572327
+superconductivity,tuned,Gradient Boosting,5,R2,0.9048283573532951
+superconductivity,features_corr,Linear Regression,1,RMSE,18.331233579437665
+superconductivity,features_corr,Linear Regression,2,RMSE,18.787326736116704
+superconductivity,features_corr,Linear Regression,3,RMSE,18.640035715873815
+superconductivity,features_corr,Linear Regression,4,RMSE,18.709515533073127
+superconductivity,features_corr,Linear Regression,5,RMSE,18.82951395083858
+superconductivity,features_corr,Linear Regression,1,R2,0.7177888698709911
+superconductivity,features_corr,Linear Regression,2,R2,0.7202431748791415
+superconductivity,features_corr,Linear Regression,3,R2,0.7062345684706306
+superconductivity,features_corr,Linear Regression,4,R2,0.6840962970578119
+superconductivity,features_corr,Linear Regression,5,R2,0.6925666696698445
+superconductivity,features_corr,Ridge,1,RMSE,18.330415843411902
+superconductivity,features_corr,Ridge,2,RMSE,18.787842991973918
+superconductivity,features_corr,Ridge,3,RMSE,18.63948547921072
+superconductivity,features_corr,Ridge,4,RMSE,18.70720959990705
+superconductivity,features_corr,Ridge,5,RMSE,18.829746708723494
+superconductivity,features_corr,Ridge,1,R2,0.7178140475612635
+superconductivity,features_corr,Ridge,2,R2,0.72022779982489
+superconductivity,features_corr,Ridge,3,R2,0.7062519115838628
+superconductivity,features_corr,Ridge,4,R2,0.6841741620280718
+superconductivity,features_corr,Ridge,5,R2,0.6925590690515618
+superconductivity,features_corr,KNN,1,RMSE,11.48856620474617
+superconductivity,features_corr,KNN,2,RMSE,12.037378879948893
+superconductivity,features_corr,KNN,3,RMSE,11.525705280356226
+superconductivity,features_corr,KNN,4,RMSE,11.351503182865756
+superconductivity,features_corr,KNN,5,RMSE,11.544620073480752
+superconductivity,features_corr,KNN,1,R2,0.8891533894493424
+superconductivity,features_corr,KNN,2,R2,0.8851543435619001
+superconductivity,features_corr,KNN,3,R2,0.8876838444921086
+superconductivity,features_corr,KNN,4,R2,0.8837116031955505
+superconductivity,features_corr,KNN,5,R2,0.8844334840340567
+superconductivity,features_corr,Random Forest,1,RMSE,9.763952348272745
+superconductivity,features_corr,Random Forest,2,RMSE,10.808392297292944
+superconductivity,features_corr,Random Forest,3,RMSE,9.906949447242942
+superconductivity,features_corr,Random Forest,4,RMSE,9.41584257379544
+superconductivity,features_corr,Random Forest,5,RMSE,10.660372604112128
+superconductivity,features_corr,Random Forest,1,R2,0.9199351198709895
+superconductivity,features_corr,Random Forest,2,R2,0.9074081178076583
+superconductivity,features_corr,Random Forest,3,R2,0.9170173875952311
+superconductivity,features_corr,Random Forest,4,R2,0.9199893109970934
+superconductivity,features_corr,Random Forest,5,R2,0.9014588787846856
+superconductivity,features_corr,XGBoost,1,RMSE,9.756682074424575
+superconductivity,features_corr,XGBoost,2,RMSE,11.179218562990853
+superconductivity,features_corr,XGBoost,3,RMSE,9.998667529036833
+superconductivity,features_corr,XGBoost,4,RMSE,9.765968923528181
+superconductivity,features_corr,XGBoost,5,RMSE,10.803317342704263
+superconductivity,features_corr,XGBoost,1,R2,0.9200543086725964
+superconductivity,features_corr,XGBoost,2,R2,0.9009456373358224
+superconductivity,features_corr,XGBoost,3,R2,0.9154737767704422
+superconductivity,features_corr,XGBoost,4,R2,0.9139283142973633
+superconductivity,features_corr,XGBoost,5,R2,0.898798488879253
+superconductivity,features_pca,Linear Regression,1,RMSE,21.662556080036317
+superconductivity,features_pca,Linear Regression,2,RMSE,22.39517600501554
+superconductivity,features_pca,Linear Regression,3,RMSE,21.717770123832622
+superconductivity,features_pca,Linear Regression,4,RMSE,21.045592220090914
+superconductivity,features_pca,Linear Regression,5,RMSE,22.263047361766823
+superconductivity,features_pca,Linear Regression,1,R2,0.6058966238282069
+superconductivity,features_pca,Linear Regression,2,R2,0.6024793684067542
+superconductivity,features_pca,Linear Regression,3,R2,0.6012160480017212
+superconductivity,features_pca,Linear Regression,4,R2,0.6002836295850196
+superconductivity,features_pca,Linear Regression,5,R2,0.5702242065305358
+superconductivity,features_pca,Ridge,1,RMSE,21.579058520388163
+superconductivity,features_pca,Ridge,2,RMSE,22.331661549929596
+superconductivity,features_pca,Ridge,3,RMSE,21.69522319890782
+superconductivity,features_pca,Ridge,4,RMSE,21.03101851333486
+superconductivity,features_pca,Ridge,5,RMSE,22.1523696241403
+superconductivity,features_pca,Ridge,1,R2,0.6089288838475113
+superconductivity,features_pca,Ridge,2,R2,0.6047309696639658
+superconductivity,features_pca,Ridge,3,R2,0.6020436361436897
+superconductivity,features_pca,Ridge,4,R2,0.6008370311838538
+superconductivity,features_pca,Ridge,5,R2,0.5744867296467233
+superconductivity,features_pca,KNN,1,RMSE,12.006358682375122
+superconductivity,features_pca,KNN,2,RMSE,12.276178589034297
+superconductivity,features_pca,KNN,3,RMSE,11.75068408877841
+superconductivity,features_pca,KNN,4,RMSE,11.62664257017494
+superconductivity,features_pca,KNN,5,RMSE,11.583540983156594
+superconductivity,features_pca,KNN,1,R2,0.8789364562693356
+superconductivity,features_pca,KNN,2,R2,0.8805524876638375
+superconductivity,features_pca,KNN,3,R2,0.8832562847001479
+superconductivity,features_pca,KNN,4,R2,0.8780060549977954
+superconductivity,features_pca,KNN,5,R2,0.8836529410659092
+superconductivity,features_pca,Random Forest,1,RMSE,11.32821688064652
+superconductivity,features_pca,Random Forest,2,RMSE,11.542794506352507
+superconductivity,features_pca,Random Forest,3,RMSE,10.958887997480678
+superconductivity,features_pca,Random Forest,4,RMSE,10.2185242989622
+superconductivity,features_pca,Random Forest,5,RMSE,11.230347833292775
+superconductivity,features_pca,Random Forest,1,R2,0.8922260338547185
+superconductivity,features_pca,Random Forest,2,R2,0.8943978787481977
+superconductivity,features_pca,Random Forest,3,R2,0.8984592923332005
+superconductivity,features_pca,Random Forest,4,R2,0.9057663535813482
+superconductivity,features_pca,Random Forest,5,R2,0.8906398377758815
+superconductivity,features_pca,XGBoost,1,RMSE,11.49138040348162
+superconductivity,features_pca,XGBoost,2,RMSE,12.166073545434418
+superconductivity,features_pca,XGBoost,3,RMSE,11.21963408535066
+superconductivity,features_pca,XGBoost,4,RMSE,11.031552950450001
+superconductivity,features_pca,XGBoost,5,RMSE,11.778805672582088
+superconductivity,features_pca,XGBoost,1,R2,0.889099077607102
+superconductivity,features_pca,XGBoost,2,R2,0.8826855283867908
+superconductivity,features_pca,XGBoost,3,R2,0.8935698693142217
+superconductivity,features_pca,XGBoost,4,R2,0.8901745628756953
+superconductivity,features_pca,XGBoost,5,R2,0.879697336138788
+superconductivity,leakage_random_kfold,Random Forest,1,RMSE,9.471145929051831
+superconductivity,leakage_random_kfold,Random Forest,2,RMSE,10.15437370760992
+superconductivity,leakage_random_kfold,Random Forest,3,RMSE,9.740994826490834
+superconductivity,leakage_random_kfold,Random Forest,4,RMSE,9.674247444345426
+superconductivity,leakage_random_kfold,Random Forest,5,RMSE,9.031466565016034
+superconductivity,leakage_random_kfold,Random Forest,1,R2,0.9232574715818667
+superconductivity,leakage_random_kfold,Random Forest,2,R2,0.9145408980623716
+superconductivity,leakage_random_kfold,Random Forest,3,R2,0.9200732366621498
+superconductivity,leakage_random_kfold,Random Forest,4,R2,0.9221012694587225
+superconductivity,leakage_random_kfold,Random Forest,5,R2,0.9285146899476946
+superconductivity,leakage_random_kfold,XGBoost,1,RMSE,9.652244383023707
+superconductivity,leakage_random_kfold,XGBoost,2,RMSE,10.263164033077523
+superconductivity,leakage_random_kfold,XGBoost,3,RMSE,10.125141055072111
+superconductivity,leakage_random_kfold,XGBoost,4,RMSE,10.02739619616826
+superconductivity,leakage_random_kfold,XGBoost,5,RMSE,9.631782090559009
+superconductivity,leakage_random_kfold,XGBoost,1,R2,0.9202946146623124
+superconductivity,leakage_random_kfold,XGBoost,2,R2,0.9126999324233351
+superconductivity,leakage_random_kfold,XGBoost,3,R2,0.9136449449512173
+superconductivity,leakage_random_kfold,XGBoost,4,R2,0.9163102352220942
+superconductivity,leakage_random_kfold,XGBoost,5,R2,0.9186956943369469
+superconductivity,leakage_random_kfold,KNN,1,RMSE,11.25562408229762
+superconductivity,leakage_random_kfold,KNN,2,RMSE,11.65827146068063
+superconductivity,leakage_random_kfold,KNN,3,RMSE,11.026439589326182
+superconductivity,leakage_random_kfold,KNN,4,RMSE,10.966136041923047
+superconductivity,leakage_random_kfold,KNN,5,RMSE,10.69919980294875
+superconductivity,leakage_random_kfold,KNN,1,R2,0.8916147440839217
+superconductivity,leakage_random_kfold,KNN,2,R2,0.8873528089519916
+superconductivity,leakage_random_kfold,KNN,3,R2,0.8975867364212642
+superconductivity,leakage_random_kfold,KNN,4,R2,0.8999071037355006
+superconductivity,leakage_random_kfold,KNN,5,R2,0.8996764609882427
+superconductivity,tuned,ANN,1,RMSE,12.854805661679293
+superconductivity,tuned,ANN,2,RMSE,13.091830110631857
+superconductivity,tuned,ANN,3,RMSE,11.471512775820623
+superconductivity,tuned,ANN,4,RMSE,14.307039560520575
+superconductivity,tuned,ANN,5,RMSE,13.760732224131269
+superconductivity,tuned,ANN,1,R2,0.8612216287744476
+superconductivity,tuned,ANN,2,R2,0.864152567172915
+superconductivity,tuned,ANN,3,R2,0.8887375560284672
+superconductivity,tuned,ANN,4,R2,0.815273505533854
+superconductivity,tuned,ANN,5,R2,0.8358065538798531

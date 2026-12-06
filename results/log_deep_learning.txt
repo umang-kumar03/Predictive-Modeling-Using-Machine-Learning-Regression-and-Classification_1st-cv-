@@ -1,0 +1,5 @@
+[mnist] ANN: test_acc=0.9795 train_acc=0.9933 epochs=12 fit=11s
+[mnist] CNN: test_acc=0.9917 train_acc=0.9973 epochs=13 fit=559s
+[fashion_mnist] ANN: test_acc=0.8872 train_acc=0.9170 epochs=19 fit=16s
+[fashion_mnist] CNN: test_acc=0.9244 train_acc=0.9642 epochs=20 fit=866s
+CHAIN_DONE

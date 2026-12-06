@@ -1,0 +1,13 @@
+\begin{table}[H]\centering\scriptsize
+\caption{MNIST: hyper-parameters selected by random search.}\label{tab:params_mnist}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lp{12cm}}\toprule Model & Selected configuration\\\midrule
+AdaBoost & PCA\_n\_components=35, n\_estimators=200, learning\_rate=0.1, estimator=DecisionTreeClassifier(max\_depth=5)\\
+Bagging & PCA\_n\_components=50, n\_estimators=30, max\_samples=1, max\_features=0.5\\
+Decision Tree & PCA\_n\_components=50, min\_samples\_leaf=5, max\_depth=None, criterion=gini\\
+Gradient Boosting & PCA\_n\_components=80, max\_leaf\_nodes=15, max\_iter=300, learning\_rate=0.1, l2\_regularization=0\\
+KNN & PCA\_n\_components=35, weights=distance, p=2, n\_neighbors=7\\
+Logistic Regression & C=0.254, PCA\_n\_components=80\\
+Random Forest & PCA\_n\_components=50, n\_estimators=100, min\_samples\_leaf=1, max\_features=sqrt, max\_depth=30\\
+SVM & C=7.97, gamma=0.04, PCA\_n\_components=80\\
+XGBoost & PCA\_n\_components=50, subsample=1, n\_estimators=400, max\_depth=4, learning\_rate=0.2, colsample\_bytree=1\\
+\bottomrule\end{tabular}\end{adjustbox}\end{table}

@@ -1,0 +1,128 @@
+\chapter{Comparative Analysis}\label{ch:comparative}
+This chapter answers the research questions of Chapter~\ref{ch:problem}. All numbers come from
+Tables~\ref{tab:stages_mnist}--\ref{tab:stats}.
+
+\section{Traditional machine learning vs deep learning (RQ1)}
+The CNN is the most accurate model on both datasets, but the size of its advantage depends strongly on the data.
+On MNIST it beats the best classical pipeline (tuned SVM) by 0.51 points (0.9917 vs 0.9866; McNemar
+$p\approx4\times10^{-6}$); on Fashion-MNIST by 3.46 points (0.9244 vs 0.8898; $p<10^{-30}$). The fully connected ANN,
+which sees the same flat 784-vector as the classical models, is \emph{not} better than the SVM: it is significantly worse on
+MNIST (0.9795, $p\approx5\times10^{-9}$) and statistically tied on Fashion-MNIST (0.8872 vs 0.8898, $p=0.29$).
+The advantage therefore comes from the \emph{convolutional architecture} --- local receptive fields, weight sharing
+and pooling (Section~4.10) --- not from ``deep learning'' as such. These priors matter more on Fashion-MNIST, whose
+classes differ in local texture and details rather than in global stroke shape. The price is computational: on two CPU
+cores the CNN took 559\,s and 866\,s to train, 18--28 times longer than the tuned SVM (31\,s), although its
+prediction is faster (0.7\,s vs 7--9\,s for 10,000 images).
+
+\section{MNIST vs Fashion-MNIST}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{cmp_mnist_vs_fashion.png}
+\caption{Test accuracy of the tuned and deep models on both datasets.}\label{fig:mvf}
+\end{figure}
+Every model loses between 6.7 (CNN) and 12.1 (KNN) points on Fashion-MNIST. The EDA predicted this: the
+correlation between class-mean images reaches 0.97 (shirt/coat) on Fashion-MNIST against at most 0.90 (4/9) on
+MNIST (Table~\ref{tab:eda_img}), and two thirds of the CNN's Fashion-MNIST errors fall in the four upper-body classes.
+The ranking of models is broadly stable across the two datasets (CNN, SVM, ANN at the top; single decision tree at the
+bottom), which suggests that the comparisons reflect properties of the model families and not of one dataset.
+
+\section{With and without PCA (RQ2)}
+Table~\ref{tab:stages_mnist} and Table~\ref{tab:stages_fashion_mnist} (columns 1--2, default hyper-parameters) show a
+clear interaction between representation and model family:
+\begin{itemize}
+\item \textbf{Tree models} (decision tree, random forest, bagging, XGBoost, gradient boosting) lose 1.2--2.9 points
+on both datasets. CART splits are axis-aligned; a pattern that one pixel threshold can express (``is this pixel
+inked?'') becomes an oblique boundary after the rotation $z=W^\top(x-\bar x)$ and needs many splits.
+\item \textbf{Distance and kernel methods} gain on MNIST (KNN $+0.6$, SVM $+0.4$ points, the latter significant), because
+the discarded directions are mostly noise that would otherwise contribute to $\lVert x-x'\rVert^2$. On Fashion-MNIST the
+effect vanishes (KNN $+0.1$) or reverses (SVM $-0.8$): fine texture lives partly in low-variance directions.
+\item \textbf{Logistic regression} loses 1.5 points on both: a linear model can down-weight noisy pixels by itself, so
+it only loses information.
+\item \textbf{Cost:} PCA reduced training time by up to an order of magnitude (SVM 180\,s $\to$ 19\,s on MNIST).
+\end{itemize}
+PCA is unsupervised: variance is not class information. This is why the number of components was tuned by CV, and the
+search chose 80 components (the largest offered) for the SVM and logistic regression on MNIST.
+
+\section{Baseline vs optimised models (RQ3)}
+\begin{figure}[H]\centering
+\includegraphics[width=0.9\linewidth]{cmp_mnist_cv_before_after_tuning.png}\\
+\includegraphics[width=0.9\linewidth]{cmp_fashion_mnist_cv_before_after_tuning.png}
+\caption{5-fold CV accuracy (mean $\pm$ sd) on the 10k tuning subset, before and after tuning.}\label{fig:tuning}
+\end{figure}
+Tuning matters enormously when the default is ill-suited (AdaBoost: $+31.0$ and $+22.7$ CV points; corrected
+$t$-test $p\approx10^{-4}$) and moderately for bagging, XGBoost, logistic regression (MNIST) and the SVM
+(Fashion-MNIST), all significant at 5\%. For KNN, random forest, decision tree and gradient boosting the corrected
+test finds no significant CV improvement. Three lessons follow: (i) with only six random configurations the search
+does not always beat a sensible default --- including the default as a candidate would guarantee no loss on the CV
+criterion; (ii) a CV gain of a few tenths of a point is often within fold-to-fold noise, which the naive $t$-test would
+overstate; (iii) a configuration tuned on a subset may not transfer to the full data (gradient boosting,
+Chapter~\ref{ch:mlmethod}). For regression, tuning reduced the CV RMSE of every model, most for the regularised linear
+models whose defaults ($\alpha=1$) over-shrink (lasso $20.37\to17.79$\,K) and for KNN ($11.63\to10.63$\,K).
+
+\section{Linear vs non-linear and individual vs ensemble models (RQ4)}
+Linear models are clearly limited by bias: logistic regression reaches 0.918 / 0.838 with a small train--test gap,
+and the four linear regressors all plateau at RMSE $\approx17.6$\,K with train and CV errors almost equal. The single
+decision tree shows the opposite failure, variance: on MNIST its training accuracy is 0.93 (tuned) to 1.0 (default) while
+its test accuracy is the lowest of all models. Averaging trees reduces this variance as predicted by
+$\Var=\rho\sigma^2+\frac{1-\rho}B\sigma^2$: the random forest is 10.6 points better than the tuned tree on MNIST
+(McNemar: the forest alone is right on 1,170 images, the tree alone on 114), and bagging/random forest/boosting reduce
+the regression RMSE from 12.7\,K (tree) to about 9.8\,K. Boosting reduces bias further; XGBoost is the best regressor by CV
+and the best classical model on raw Fashion-MNIST pixels.
+
+\section{Training vs test performance, complexity and generalisation}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{learning_curves_images.png}
+\caption{Learning curves of tuned pipelines (5-fold CV on the 10k tuning subset).}\label{fig:lc_img}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{learning_curves_regression.png}
+\caption{Learning curves for superconductivity (GroupKFold, shuffled subsets of the training folds).}\label{fig:lc_reg}
+\end{figure}
+The learning curves separate the two failure modes. \emph{Logistic regression} has the smallest train--validation
+gap at 8,000 examples (1.9 points on MNIST, 2.3 on Fashion-MNIST) and its training accuracy \emph{decreases} with more
+data while validation accuracy rises slowly: the curves converge towards a ceiling of about 0.90 / 0.83 --- high bias.
+The \emph{decision tree} keeps a large gap (13.1 and 11.4 points) and the lowest validation accuracy: high variance.
+The \emph{random forest} fits the training data perfectly at every size yet generalises much better than one tree; its
+validation accuracy is still rising at 8,000 examples, so more data helps it (indeed its accuracy on the full 60k data is
+higher: 0.9548 / 0.8664). The \emph{SVM} combines a small gap with the highest validation accuracy on MNIST; on
+Fashion-MNIST its gap (6.0 points) is moderate. For superconductivity (Figure~\ref{fig:lc_reg}), ridge regression has
+converged (train 17.6\,K, validation 17.8\,K at all sizes beyond 4,000 rows) --- more data cannot fix its bias --- whereas the
+random forest and XGBoost still improve from about 13\,K to 9.6\,K as the training size grows, with training errors of
+5--6\,K: these flexible models are variance-limited and would benefit from more data. The generalisation gap of the
+training set therefore decreases with the amount of data and increases with model flexibility, as the bias--variance
+decomposition predicts.
+
+\section{Predictive performance vs computational cost}
+\begin{figure}[H]\centering
+\includegraphics[width=0.49\linewidth]{cmp_mnist_accuracy_vs_time.png}\hfill
+\includegraphics[width=0.49\linewidth]{cmp_fashion_mnist_accuracy_vs_time.png}
+\caption{Test accuracy against training time (log scale) on 2 CPU cores.}\label{fig:cost}
+\end{figure}
+Training times range from under one second (KNN, logistic regression on PCA) to almost 15 minutes (CNN on
+Fashion-MNIST); prediction times invert the picture for lazy and kernel methods: KNN on raw pixels needs 11\,s and the
+raw-pixel SVM 67--118\,s to classify 10,000 images, against well under a second for trees and networks. The Pareto front
+(no model both cheaper and more accurate) consists of KNN/logistic regression at the cheap end, the PCA-SVM in the middle and
+the CNN at the accurate end. The appropriate choice depends on whether training budget, latency or accuracy dominates.
+
+\section{Feature selection vs the full feature set}
+\input{tables/reg_features}
+Neither representation clearly improved on the full feature set (Table~\ref{tab:reg_features}). The correlation filter
+removed 22 of the 81 features (keeping 59); it left KNN, random forest and XGBoost essentially unchanged (CV RMSE within
+0.04\,K) but made ridge regression 0.9\,K worse (OLS uses the filter in all columns). PCA to 17 components hurt every model:
+by about 1\,K for the tree ensembles and by 3--4\,K for the linear models. Highly correlated features are not redundant for non-linear models: e.g.\ the range and the weighted standard
+deviation of thermal conductivity are correlated but encode different aspects of the composition. Multicollinearity is a
+problem for \emph{interpreting} linear coefficients, not for the prediction accuracy of trees.
+
+\section{Validation design and leakage (RQ5)}\label{sec:leakage}
+\input{tables/reg_leakage}
+Ignoring the repeated formulas (random K-fold within the training part) lowers the CV RMSE by 0.4--0.5\,K for all three
+models tested (Table~\ref{tab:leak}). The effect is moderate here because exact duplicate rows were removed first, but it is systematic. Importantly, for every model the grouped CV
+estimate is closer to the grouped test error than the random CV estimate, i.e.\ group-aware validation gives the more
+honest estimate of performance on new materials. Our best RMSE (9.95\,K on unseen formulas) should therefore not be
+compared one-to-one with the 9.5\,K reported by \citet{hamidieh2018} with random splits.
+
+\section{Uncertainty}
+With 10,000 test images, 95\% bootstrap intervals have a half-width of about 0.2 points at 99\% accuracy and 0.5--0.8
+points at 78--92\%; many adjacent models in the rankings overlap. Fold-to-fold standard deviations of CV accuracy are
+0.2--0.9 points. For regression, the bootstrap 95\% CI of the test RMSE of the leading ensembles is roughly $\pm0.5$\,K
+wide and the intervals overlap. Model rankings below the top one or two should be read with this uncertainty in mind;
+the no-free-lunch theorem \citep{wolpert1996} warns against generalising them beyond these data.

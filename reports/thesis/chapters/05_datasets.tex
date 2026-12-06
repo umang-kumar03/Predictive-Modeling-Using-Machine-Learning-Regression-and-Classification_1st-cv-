@@ -1,0 +1,49 @@
+\chapter{Dataset Description}\label{ch:data}
+All three datasets are public and were obtained from their original publishers or from mirrors verified to be
+identical (Section~\ref{sec:integrity}).
+
+\section{MNIST}
+MNIST \citep{lecun1998,mnist} contains 70,000 grey-scale images of handwritten digits, size-normalised to a
+$20\times20$ box and centred by centre of mass in a $28\times28$ frame. Each pixel is an integer in $[0,255]$, giving
+$784$ input features; the label is the digit $0$--$9$. The official split has 60,000 training and 10,000 test
+images, written by disjoint sets of writers. Licence: CC BY-SA 3.0.
+
+\section{Fashion-MNIST}
+Fashion-MNIST \citep{xiao2017} has the same format (60,000 + 10,000 grey-scale $28\times28$ images, 10 classes) but
+shows Zalando product images: T-shirt/top, trouser, pullover, dress, coat, sandal, shirt, sneaker, bag and ankle
+boot. Each class has exactly 6,000 training and 1,000 test images. Licence: MIT.
+
+\section{UCI Superconductivity}
+The data of \citet{hamidieh2018} (UCI id 464, \citep{uci_superconductivity}) describe 21,263 superconductors from the
+NIMS SuperCon database. File \texttt{train.csv} holds 81 features and the target \texttt{critical\_temp} ($T_c$, in K);
+file \texttt{unique\_m.csv}, in the same row order, holds the element counts and the chemical formula
+(\texttt{material}). For each of eight elemental properties --- atomic mass (amu), first ionisation energy (kJ/mol),
+atomic radius (pm), density (kg/m$^3$), electron affinity (kJ/mol), fusion heat (kJ/mol), thermal conductivity
+(W/(m$\cdot$K)) and valence --- ten statistics are computed over the elements of the formula: mean, weighted mean,
+geometric mean, weighted geometric mean, entropy, weighted entropy, range, weighted range, standard deviation and
+weighted standard deviation (weights are the elements' proportions in the formula). Together with
+\texttt{number\_of\_elements} this gives $8\times10+1=81$ features. They are functions of the composition only:
+crystal structure, pressure and doping are not represented. Licence: CC BY 4.0.
+
+\section{Data integrity verification}\label{sec:integrity}
+Before any training the following checks were executed (\texttt{src/download\_data.py},
+\texttt{src/preprocessing.py}, \texttt{tests/test\_core.py}):
+\begin{itemize}
+\item MNIST and Fashion-MNIST: the MD5 checksum of each of the eight files equals the officially published checksum;
+shapes are $60000\times28\times28$ and $10000\times28\times28$; labels are exactly $\{0,\dots,9\}$; pixel values lie in $[0,255]$.
+\item Superconductivity: shapes $21263\times82$ and $21263\times88$; the target columns of both files agree row by row;
+no missing values. In the execution environment the UCI server was unreachable, so the files were taken from two
+independent public mirrors; their numerical content was identical, and its SHA-256 hash is stored in the download
+script so that any future copy can be checked.
+\end{itemize}
+
+\begin{table}[H]\centering\small
+\caption{Summary of the datasets.}\label{tab:datasets}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lccc}\toprule
+& MNIST & Fashion-MNIST & Superconductivity\\\midrule
+Task & 10-class classification & 10-class classification & regression ($T_c$, K)\\
+Samples & 70,000 & 70,000 & 21,263 (21,197 after de-duplication)\\
+Features & 784 pixels & 784 pixels & 81 composition statistics\\
+Official split & 60,000 / 10,000 & 60,000 / 10,000 & none (group split, 80/20 by formula)\\
+Source & \citet{lecun1998} & \citet{xiao2017} & \citet{hamidieh2018}\\\bottomrule
+\end{tabular}\end{adjustbox}\end{table}

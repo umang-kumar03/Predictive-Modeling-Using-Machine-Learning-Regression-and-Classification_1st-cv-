@@ -1,0 +1,55 @@
+\chapter{Limitations, Future Scope and Conclusion}\label{ch:conclusion}
+\section{Limitations}
+\begin{enumerate}
+\item \textbf{Compute.} All experiments ran on two CPU cores. The hyper-parameter search for image models used a
+stratified 10k subset and only six random configurations per model; in several cases it did not improve on the
+default, and one tuned configuration (gradient boosting) did not transfer to the full training set. Tuning was done in
+PCA space only, although tree ensembles performed better on raw pixels.
+\item \textbf{Deep learning.} The CNN is small, trained without data augmentation, learning-rate schedules or batch
+normalisation, and was not cross-validated; its single-run test accuracy carries seed-to-seed variation that was not
+measured. Larger networks reach above 99.5\% on MNIST and above 93\% on Fashion-MNIST.
+\item \textbf{Statistical tests.} McNemar tests and corrected $t$-tests were performed for selected pairs without
+correction for multiple comparisons; marginal $p$-values (around 0.05) should be read with caution.
+\item \textbf{Superconductivity data.} The features describe composition only; crystal structure, pressure, doping
+and oxygen content are missing, and the same formula carries different reported $T_c$ values. The grouped split
+removes formula-level leakage but chemically very similar formulas (e.g.\ different doping levels of the same
+compound) can still fall on both sides, so performance on genuinely new families is probably lower than reported.
+\item \textbf{Application.} The web application processes user drawings and photographs that differ from the
+training distributions; predictions on them are not covered by the reported test accuracies.
+\end{enumerate}
+
+\section{Future scope}
+\begin{itemize}
+\item Bayesian optimisation or successive halving with a larger budget, including the default configuration as a candidate.
+\item Data augmentation, deeper CNNs and repeated runs or CV for neural networks on a GPU.
+\item Probability calibration (temperature scaling) and conformal prediction sets/intervals for reliable uncertainty
+on individual predictions.
+\item Family-level validation for superconductors (leave-one-family-out) and structure-aware descriptors or graph
+neural networks.
+\item Correction for multiple comparisons (e.g.\ Holm) and Bayesian comparison of classifiers.
+\end{itemize}
+
+\section{Conclusion}
+This thesis developed a reproducible, leakage-free supervised-learning pipeline and used it to compare 23 models on
+three public datasets, with the mathematical foundations of each method derived in Chapter~\ref{ch:math}. The main
+findings are:
+\begin{enumerate}
+\item A small CNN was the most accurate classifier on both image datasets (99.17\% MNIST, 92.44\% Fashion-MNIST). Its
+advantage over the best classical model, an RBF-SVM on PCA features (98.66\% / 88.98\%), is statistically significant
+and almost seven times larger on the harder dataset; a fully connected ANN did not outperform the SVM, which attributes the
+gain to convolutional structure rather than depth.
+\item Preprocessing interacts with the model family: PCA helps distance-based methods on MNIST, hurts every tree model,
+and costs accuracy on Fashion-MNIST texture; for the collinear superconductivity features, neither a correlation filter
+nor PCA improved prediction.
+\item Hyper-parameter tuning is decisive when a default is ill-suited (AdaBoost with stumps: $57.6\%\to92.0\%$) but often
+yields gains within cross-validation noise; small random searches and subset tuning have real limits.
+\item Tree ensembles dominate the tabular regression task (XGBoost, selected by grouped CV: RMSE 9.95\,K, $R^2=0.914$ on
+unseen formulas), almost halving the error of the linear models (17.6\,K). Grouped validation is necessary because the same
+formula occurs up to 110 times; random cross-validation is systematically optimistic.
+\item Explainability shows that the models rely on plausible evidence (central strokes, garment outlines, the
+thermal-conductivity range of a composition), that the CNN's confidence is informative but not calibrated, and that
+regression errors concentrate at high $T_c$ and in the cuprates.
+\end{enumerate}
+No algorithm is universally best: the right model depends on the structure of the data, on the available compute,
+and on whether accuracy, interpretability or latency matters most. A careful protocol --- pipelines, grouped and
+stratified validation, an untouched test set and honest uncertainty estimates --- matters as much as the choice of model.

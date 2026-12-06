@@ -1,0 +1,69 @@
+\chapter{Literature Review}\label{ch:lit}
+\section{Statistical learning foundations}
+The modern view of supervised learning as risk minimisation with complexity control is presented in the
+textbooks of \citet{hastie2009}, \citet{james2021} and \citet{bishop2006}; \citet{goodfellow2016} cover deep
+learning. The bias--variance dilemma was formalised for neural networks by \citet{geman1992}. The no-free-lunch
+theorem \citep{wolpert1996} states that, averaged over all possible problems, no learning algorithm outperforms
+another, which motivates empirical comparison on the problem at hand rather than a universal ranking.
+
+\section{Linear, instance-based and kernel methods}
+Ridge regression \citep{hoerl1970} was introduced for non-orthogonal (collinear) designs; the lasso
+\citep{tibshirani1996} added sparsity through the $\ell_1$ penalty, and the elastic net \citep{zou2005} combined
+both to handle groups of correlated predictors. Nearest-neighbour classification and its asymptotic error bound are due to
+\citet{cover1967}. Support-vector networks \citep{cortes1995} introduced the soft-margin SVM; kernel methods are
+treated comprehensively by \citet{scholkopf2002}, and support vector regression by \citet{smola2004}.
+
+\section{Trees and ensembles}
+CART \citep{breiman1984} established recursive binary partitioning with impurity-based splitting and
+cost-complexity pruning. \citet{breiman1996} showed that bagging reduces the variance of unstable predictors, and
+random forests \citep{breiman2001} de-correlate the trees by random feature selection; the same paper introduced
+permutation importance. Boosting began with AdaBoost \citep{freund1997}, later extended to the multi-class SAMME
+algorithm \citep{hastie2009samme}. \citet{friedman2001} reformulated boosting as functional gradient descent.
+XGBoost \citep{chen2016} added second-order optimisation, explicit regularisation and systems optimisations, and
+histogram-based split finding was popularised by LightGBM \citep{ke2017}.
+
+\section{Neural networks}
+Backpropagation \citep{rumelhart1986} made the training of multilayer networks practical. Convolutional networks
+for document recognition, including LeNet-5, were developed by \citet{lecun1998}, who also introduced the MNIST
+benchmark. Training of modern networks relies on ReLU activations \citep{nair2010}, careful initialisation
+\citep{glorot2010}, the Adam optimiser \citep{kingma2015} and dropout \citep{srivastava2014}.
+
+\section{Dimensionality reduction}
+Principal component analysis goes back to \citet{pearson1901}; \citet{jolliffe2016} review its modern theory and
+variants. The optimality of the truncated SVD as a low-rank approximation is the Eckart--Young theorem \citep{eckart1936}.
+
+\section{Model evaluation and comparison}
+Cross-validation for model assessment and selection was analysed by \citet{stone1974}; \citet{kohavi1995}
+recommended stratified 10-fold CV for accuracy estimation. The bootstrap is due to \citet{efron1979}. For comparing
+classifiers, \citet{dietterich1998} recommended McNemar's test \citep{mcnemar1947} when a single test set is available
+and showed that the naive resampled $t$-test has inflated type-I error; \citet{nadeau2003} proposed the corrected
+variance used in this thesis. Random search was shown to be more efficient than grid search for hyper-parameter
+optimisation by \citet{bergstra2012}. \citet{cawley2010} demonstrated that over-fitting the model-selection criterion
+biases performance estimates, and \citet{kaufman2012} formalised \emph{leakage} in data mining. For data with
+group, spatial or phylogenetic structure, \citet{roberts2017} showed that random CV is over-optimistic and recommended
+blocked (grouped) CV.
+
+\section{Explainable machine learning}
+Feature-importance measures for random forests are biased towards variables with many split points
+\citep{strobl2007}; \citet{fisher2019} studied permutation importance (``model reliance'') in depth. SHAP
+\citep{lundberg2017} unified several attribution methods through Shapley values \citep{shapley1953}, and Tree-SHAP
+\citep{lundberg2020} computes them exactly for tree ensembles. Occlusion sensitivity for CNNs was proposed by
+\citet{zeiler2014}.
+
+\section{The datasets in the literature}
+\paragraph{MNIST.} \citet{lecun1998} compared many classifiers on MNIST and reported a test error of about 0.95\%
+for LeNet-5. Because many methods now exceed 99\% accuracy, MNIST mainly serves as a sanity check.
+\paragraph{Fashion-MNIST.} \citet{xiao2017} proposed Fashion-MNIST as a drop-in replacement for MNIST that is
+harder and closer to modern computer-vision tasks, and published an automatic benchmark of 129 scikit-learn
+classifiers; community-submitted results in the dataset repository include about 91.6\% for a CNN with two
+convolution and pooling layers.
+\paragraph{Superconductivity.} \citet{hamidieh2018} extracted the 81 features from formulas in the NIMS SuperCon
+database and reported an out-of-sample RMSE of about 9.5\,K ($R^2\approx0.92$) for XGBoost and about 17.6\,K
+($R^2\approx0.74$) for multiple linear regression, using repeated random train/test splits.
+\citet{stanev2018} modelled the $T_c$ of the more than 12,000 SuperCon superconductors with several machine-learning
+schemes, first classifying materials by their $T_c$ and then building separate regression models for different
+families of materials, and used the models to screen the ICSD for candidate superconductors. \citet{sizochenko2021} pointed out that the dataset contains many
+duplicate entries for the same material (only 15,542 truly unique materials) and re-built models on cleaned data.
+This observation motivates the group-aware validation used in this thesis: with random splits, copies of the same
+material can appear on both sides of the split. Our results are therefore not directly comparable with the
+random-split figures above, and Section~\ref{sec:leakage} quantifies the difference.

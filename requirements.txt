@@ -1,0 +1,20 @@
+# Exact versions used to train the saved models (Python 3.13).
+# scikit-learn / xgboost pickles are only guaranteed to load with the same versions.
+numpy==2.5.3
+pandas==3.0.5
+scipy==1.18.1
+scikit-learn==1.9.1
+xgboost==3.4.1
+keras==3.16.0
+jax==0.12.1            # Keras backend used locally on CPU; in Colab the preinstalled TensorFlow backend is used
+shap==0.54.1
+matplotlib==3.11.2
+seaborn==0.13.2
+plotly==7.2.0
+streamlit==1.68.0
+pillow==13.0.0
+joblib==1.6.0
+nbformat==5.11.1
+nbconvert==7.17.2
+ipykernel==7.4.0
+pytest==9.1.1

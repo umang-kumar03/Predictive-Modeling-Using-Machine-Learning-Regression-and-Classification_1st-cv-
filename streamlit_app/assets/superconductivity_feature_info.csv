@@ -1,0 +1,82 @@
+feature,description,train_min,train_median,train_max
+number_of_elements,Number of distinct chemical elements in the formula (count),1.0,4.0,9.0
+mean_atomic_mass,"Mean over the elements of the formula of atomic mass [atomic mass units, amu]",6.941,84.567319,208.9804
+wtd_mean_atomic_mass,"Mean weighted by the elements' proportions in the formula of atomic mass [atomic mass units, amu]",6.423452,60.85434416666665,208.9804
+gmean_atomic_mass,"Geometric mean of atomic mass [atomic mass units, amu]",5.32057317119124,66.2887449483737,208.9804
+wtd_gmean_atomic_mass,"Weighted geometric mean of atomic mass [atomic mass units, amu]",1.96084911435585,39.9488108345416,208.9804
+entropy_atomic_mass,Shannon entropy of the property fractions (dimensionless) of atomic mass [dimensionless],0.0,1.1995407452483,1.98379733934683
+wtd_entropy_atomic_mass,Weighted entropy (dimensionless) of atomic mass [dimensionless],0.0,1.15173641514239,1.95820337089713
+range_atomic_mass,"Max - min of atomic mass [atomic mass units, amu]",0.0,122.90607,207.97246
+wtd_range_atomic_mass,"Weighted range of atomic mass [atomic mass units, amu]",0.0,26.6617133333333,205.58991
+std_atomic_mass,"Standard deviation of atomic mass [atomic mass units, amu]",0.0,45.1235,101.0197
+wtd_std_atomic_mass,"Weighted standard deviation of atomic mass [atomic mass units, amu]",0.0,44.2859836446659,101.0197
+mean_fie,Mean over the elements of the formula of first ionisation energy [kJ/mol],496.85,765.757142857143,1313.1
+wtd_mean_fie,Mean weighted by the elements' proportions in the formula of first ionisation energy [kJ/mol],513.0,890.211711956522,1348.02898550725
+gmean_fie,Geometric mean of first ionisation energy [kJ/mol],490.633468079788,728.900026341958,1313.1
+wtd_gmean_fie,Weighted geometric mean of first ionisation energy [kJ/mol],513.0,855.845813757855,1327.59338127497
+entropy_fie,Shannon entropy of the property fractions (dimensionless) of first ionisation energy [dimensionless],0.0,1.36087413613839,2.15777657240244
+wtd_entropy_fie,Weighted entropy (dimensionless) of first ionisation energy [dimensionless],0.0,0.917950125702658,2.03856025300207
+range_fie,Max - min of first ionisation energy [kJ/mol],0.0,764.1,1304.5
+wtd_range_fie,Weighted range of first ionisation energy [kJ/mol],0.0,512.1415,1251.85507246377
+std_fie,Standard deviation of first ionisation energy [kJ/mol],0.0,267.328268863084,499.67194925771
+wtd_std_fie,Weighted standard deviation of first ionisation energy [kJ/mol],0.0,258.996447524972,479.162305267108
+mean_atomic_radius,Mean over the elements of the formula of atomic radius [pm],48.0,160.25,231.0
+wtd_mean_atomic_radius,Mean weighted by the elements' proportions in the formula of atomic radius [pm],48.0,126.32,243.16
+gmean_atomic_radius,Geometric mean of atomic radius [pm],48.0,142.807562824943,231.0
+wtd_gmean_atomic_radius,Weighted geometric mean of atomic radius [pm],48.0,113.2688736328135,237.911356145344
+entropy_atomic_radius,Shannon entropy of the property fractions (dimensionless) of atomic radius [dimensionless],0.0,1.33714120485803,2.14196070533239
+wtd_entropy_atomic_radius,Weighted entropy (dimensionless) of atomic radius [dimensionless],0.0,1.246967746679685,1.90374818834238
+range_atomic_radius,Max - min of atomic radius [pm],0.0,171.0,256.0
+wtd_range_atomic_radius,Weighted range of atomic radius [pm],0.0,43.1834090909091,240.164343938996
+std_atomic_radius,Standard deviation of atomic radius [pm],0.0,58.6665151513195,115.5
+wtd_std_atomic_radius,Weighted standard deviation of atomic radius [pm],0.0,60.5000586776575,91.5
+mean_Density,Mean over the elements of the formula of density [kg/m³],1.429,5329.0858,22590.0
+wtd_mean_Density,Mean weighted by the elements' proportions in the formula of density [kg/m³],1.429,4415.19056353665,22590.0
+gmean_Density,Geometric mean of density [kg/m³],1.429,1323.99682791228,22590.0
+wtd_gmean_Density,Weighted geometric mean of density [kg/m³],0.686244596122796,1468.73282489702,22590.0
+entropy_Density,Shannon entropy of the property fractions (dimensionless) of density [dimensionless],0.0,1.09120506335897,1.9542965723777
+wtd_entropy_Density,Weighted entropy (dimensionless) of density [dimensionless],0.0,0.8833674072865374,1.70342035029737
+range_Density,Max - min of density [kg/m³],0.0,8958.571,22588.571
+wtd_range_Density,Weighted range of density [kg/m³],0.0,2084.57363770365,22273.3
+std_Density,Standard deviation of density [kg/m³],0.0,3303.27832358498,10724.3745
+wtd_std_Density,Weighted standard deviation of density [kg/m³],0.0,3629.60966545071,10410.9320049395
+mean_ElectronAffinity,Mean over the elements of the formula of electron affinity [kJ/mol],1.5,73.1,326.1
+wtd_mean_ElectronAffinity,Mean weighted by the elements' proportions in the formula of electron affinity [kJ/mol],1.5,102.8,326.1
+gmean_ElectronAffinity,Geometric mean of electron affinity [kJ/mol],1.5,51.1383255834414,326.1
+wtd_gmean_ElectronAffinity,Weighted geometric mean of electron affinity [kJ/mol],1.5,72.89323418927125,326.1
+entropy_ElectronAffinity,Shannon entropy of the property fractions (dimensionless) of electron affinity [dimensionless],0.0,1.13828446183411,1.76773180911287
+wtd_entropy_ElectronAffinity,Weighted entropy (dimensionless) of electron affinity [dimensionless],0.0,0.781617016579131,1.67539975792966
+range_ElectronAffinity,Max - min of electron affinity [kJ/mol],0.0,127.05,349.0
+wtd_range_ElectronAffinity,Weighted range of electron affinity [kJ/mol],0.0,71.15,218.6966
+std_ElectronAffinity,Standard deviation of electron affinity [kJ/mol],0.0,51.12571973821,162.895331083763
+wtd_std_ElectronAffinity,Weighted standard deviation of electron affinity [kJ/mol],0.0,48.1484715423841,169.075861752682
+mean_FusionHeat,Mean over the elements of the formula of fusion heat [kJ/mol],0.222,9.3044,105.0
+wtd_mean_FusionHeat,Mean weighted by the elements' proportions in the formula of fusion heat [kJ/mol],0.222,8.32133333333333,105.0
+gmean_FusionHeat,Geometric mean of fusion heat [kJ/mol],0.222,5.16685226724541,105.0
+wtd_gmean_FusionHeat,Weighted geometric mean of fusion heat [kJ/mol],0.222,4.88830363251427,105.0
+entropy_FusionHeat,Shannon entropy of the property fractions (dimensionless) of fusion heat [dimensionless],0.0,1.11209819664271,2.03441025240924
+wtd_entropy_FusionHeat,Weighted entropy (dimensionless) of fusion heat [dimensionless],0.0,0.997750588064834,1.74286590086599
+range_FusionHeat,Max - min of fusion heat [kJ/mol],0.0,12.878,104.778
+wtd_range_FusionHeat,Weighted range of fusion heat [kJ/mol],0.0,3.4364,102.675
+std_FusionHeat,Standard deviation of fusion heat [kJ/mol],0.0,4.9481552875794,51.635
+wtd_std_FusionHeat,Weighted standard deviation of fusion heat [kJ/mol],0.0,5.50480969244169,51.6642207192039
+mean_ThermalConductivity,Mean over the elements of the formula of thermal conductivity [m·K],0.02658,96.5,332.5
+wtd_mean_ThermalConductivity,Mean weighted by the elements' proportions in the formula of thermal conductivity [m·K],0.02658,74.23652285714289,406.96
+gmean_ThermalConductivity,Geometric mean of thermal conductivity [m·K],0.02658,14.2876432915522,317.883626505047
+wtd_gmean_ThermalConductivity,Weighted geometric mean of thermal conductivity [m·K],0.0229515567322566,6.0956393463321,376.032877586072
+entropy_ThermalConductivity,Shannon entropy of the property fractions (dimensionless) of thermal conductivity [dimensionless],0.0,0.738693887594424,1.62999534641444
+wtd_entropy_ThermalConductivity,Weighted entropy (dimensionless) of thermal conductivity [dimensionless],0.0,0.545594573969184,1.6129885131651
+range_ThermalConductivity,Max - min of thermal conductivity [m·K],0.0,399.97342,429.97417
+wtd_range_ThermalConductivity,Weighted range of thermal conductivity [m·K],0.0,56.55624,401.44
+std_ThermalConductivity,Standard deviation of thermal conductivity [m·K],0.0,136.17495853663,214.98615
+wtd_std_ThermalConductivity,Weighted standard deviation of thermal conductivity [m·K],0.0,122.206238768513,213.300451957452
+mean_Valence,Mean over the elements of the formula of valence [no units],1.0,2.8,7.0
+wtd_mean_Valence,Mean weighted by the elements' proportions in the formula of valence [no units],1.0,2.6,7.0
+gmean_Valence,Geometric mean of valence [no units],1.0,2.61532097202366,7.0
+wtd_gmean_Valence,Weighted geometric mean of valence [no units],1.0,2.41325527772221,7.0
+entropy_Valence,Shannon entropy of the property fractions (dimensionless) of valence [dimensionless],0.0,1.36892236074022,2.14196333177366
+wtd_entropy_Valence,Weighted entropy (dimensionless) of valence [dimensionless],0.0,1.17580458202207,1.94973862250667
+range_Valence,Max - min of valence [no units],0.0,2.0,6.0
+wtd_range_Valence,Weighted range of valence [no units],0.0,1.0629258078505401,6.9922
+std_Valence,Standard deviation of valence [no units],0.0,0.8,3.0
+wtd_std_Valence,Weighted standard deviation of valence [no units],0.0,0.499899989998,3.0
